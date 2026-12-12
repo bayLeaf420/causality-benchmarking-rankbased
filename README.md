@@ -48,6 +48,17 @@ Results are written as `.npz` files in `results/`. A grid run saves after each
 causal algorithm and skips algorithms that are already in its output file, so an
 interrupted run continues where it stopped.
 
+The report figures and numbers are made from one results folder. The current
+report uses `results_no_demean/` (every estimator on the raw series):
+
+```bash
+python -m lkif_rank_causal_bench figures --results results_no_demean   # docs/figures/*.png
+python -m lkif_rank_causal_bench numbers --results results_no_demean   # docs/report_numbers.json
+```
+
+The bootstrap and significance experiments below are kept, but they are no
+longer part of the report.
+
 The package can also be used from Python:
 
 ```python
@@ -76,6 +87,10 @@ There are three kinds of YAML file:
 
   A run file inherits from another file with `extends:`, and only the fields it
   sets are overridden.
+* **`configs/no_demean/<run>.yaml`** repeat the grid and sensitivity runs for GC,
+  TE, PCMCI and CCM with `demean: false`, so that they see the same raw series as
+  CCC (CCC is not rerun). They use the same seeds, so the samples are those CCC
+  used, and they write to `results_no_demean/`.
 * **`configs/algorithms/<name>.yaml`** holds the hyperparameters of one causal
   algorithm, such as the window lengths and number of bins of CCC, or the lag
   order of Granger causality. It also sets the keys under which results are saved.

@@ -1,0 +1,8 @@
+# GC at several lag orders without ensemble demeaning, plus the exact GC; float64 as the narrow grid.
+extends: ../lag_order.yaml
+output: results_no_demean/exp_gc_lag_statespace.npz
+system:
+  simulation: {sample_dtype: float64}
+options:
+  lags: [1, 2, 3, 4, 6, 8]
+  demean: false

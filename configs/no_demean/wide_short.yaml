@@ -1,0 +1,17 @@
+# Wide grid, short run: GC, TE, PCMCI and CCM without ensemble demeaning (CCC is not rerun).
+# Same system and seed as ../wide_short.yaml, so the samples are those its CCC used.
+extends: ../wide_short.yaml
+output: results_no_demean/benchmark_ccc.npz
+algorithms:
+  - use: gc
+    params: {gaussian_te_key: te_gaussian, demean: false}
+  - use: gc_bivariate
+    params: {demean: false}
+  - use: te_kraskov
+    params: {demean: false, workers: null}
+  - use: te_kraskov_bivariate
+    params: {demean: false, workers: null}
+  - use: pcmci
+    params: {demean: false}
+  - use: ccm
+    params: {demean: false}

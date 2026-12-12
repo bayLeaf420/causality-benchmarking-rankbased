@@ -1,0 +1,21 @@
+# Stationary grid without ensemble demeaning, on the stored samples of ../stationary.yaml (those CCC used).
+# They are loaded, not redrawn: the stationary initial state uses an eigendecomposition whose eigenvector
+# signs can differ between machines (claude_tests/logs/stationary_eig_gaps.log), changing the draw.
+extends: ../stationary.yaml
+output: results_no_demean/exp_stationary.npz
+save_samples: null
+options:
+  samples_from: results/exp_stationary_samples.npy
+algorithms:
+  - use: gc
+    params: {gaussian_te_key: te_gaussian, demean: false}
+  - use: gc_bivariate
+    params: {demean: false}
+  - use: te_kraskov
+    params: {demean: false, workers: null}
+  - use: te_kraskov_bivariate
+    params: {demean: false, workers: null}
+  - use: pcmci
+    params: {demean: false}
+  - use: ccm
+    params: {demean: false}

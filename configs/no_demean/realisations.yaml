@@ -1,0 +1,20 @@
+# Realisation sweep without ensemble demeaning. Seed 0 and float64 as the narrow grid: the first 40 of
+# these 80 realisations are the narrow-grid samples, so the R = 10, 20, 40 subsets are the ones whose
+# CCC values come from results/default_grid.npz (merged locally; that file is not on the server).
+extends: ../realisations.yaml
+output: results_no_demean/exp_realisations.npz
+system:
+  simulation: {n_realisations: 80, seed: 0, sample_dtype: float64}
+algorithms:
+  - use: gc
+    params: {gaussian_te_key: te_gaussian, demean: false}
+  - use: gc_bivariate
+    params: {demean: false}
+  - use: te_kraskov
+    params: {demean: false, workers: null}
+  - use: te_kraskov_bivariate
+    params: {demean: false, workers: null}
+  - use: pcmci
+    params: {demean: false}
+  - use: ccm
+    params: {demean: false}

@@ -1,0 +1,16 @@
+# Wide grid, long run, without ensemble demeaning; samples as ../wide_long.yaml.
+extends: ../wide_long.yaml
+output: results_no_demean/benchmark_ccc_long.npz
+algorithms:
+  - use: gc
+    params: {gaussian_te_key: te_gaussian, demean: false}
+  - use: gc_bivariate
+    params: {demean: false}
+  - use: te_kraskov
+    params: {demean: false, workers: null}
+  - use: te_kraskov_bivariate
+    params: {demean: false, workers: null}
+  - use: pcmci
+    params: {demean: false}
+  - use: ccm
+    params: {demean: false}

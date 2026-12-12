@@ -74,3 +74,21 @@ plots/*
 results/*
 
 *.npy
+
+
+# =========================================
+# agent stuff
+# =========================================
+.reports/
+.helpful/
+claude_temp/
+deepseek_temp/
+.claude/
+
+# =========================================
+# random misplaced results and data
+# =========================================
+*.tar.gz
+*.txt
+
+

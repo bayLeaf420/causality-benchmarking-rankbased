@@ -1,0 +1,18 @@
+# Noise sweep without ensemble demeaning, every non-CCC estimator; float64 samples as the narrow grid.
+extends: ../noise_sweep.yaml
+output: results_no_demean/exp_noise.npz
+system:
+  simulation: {sample_dtype: float64}
+algorithms:
+  - use: gc
+    params: {gaussian_te_key: te_gaussian, demean: false}
+  - use: gc_bivariate
+    params: {demean: false}
+  - use: te_kraskov
+    params: {demean: false, workers: null}
+  - use: te_kraskov_bivariate
+    params: {demean: false, workers: null}
+  - use: pcmci
+    params: {demean: false}
+  - use: ccm
+    params: {demean: false}

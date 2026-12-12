@@ -122,10 +122,16 @@ class GrangerCausality(CausalAlgorithm):
     name = "gc"
 
     def __init__(
-        self, lag: int = 2, conditional: bool = True, chunk: int = 4, gaussian_te_key: str | None = None
+        self,
+        lag: int = 2,
+        conditional: bool = True,
+        chunk: int = 4,
+        gaussian_te_key: str | None = None,
+        demean: bool = True,
     ) -> None:
-        """Set the lag order, conditioning, grid points per vmapped call and optional TE = GC/2 key."""
+        """Set the lag, conditioning, points per vmapped call, optional TE = GC/2 key and ensemble demeaning."""
         self.lag = lag
+        self.demean = demean
         self.conditional = conditional
         # one vmapped call over a whole 216 x 40 x 1500 grid needs several GB; the
         # chunk also fixes the batching, which changes results at the 1e-16 level
@@ -143,6 +149,7 @@ class GrangerCausality(CausalAlgorithm):
                     source=source,
                     p=self.lag,
                     cond=cond,
+                    ensemble_demean=self.demean,
                 )
             )
             for i in range(0, X.shape[0], self.chunk)

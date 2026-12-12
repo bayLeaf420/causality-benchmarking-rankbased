@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import numpy as np
+
 from lkif_rank_causal_bench.analysis.agreement import summary_line
 from lkif_rank_causal_bench.benchmark import Benchmark
 from lkif_rank_causal_bench.causal_algorithms import build_algorithm
@@ -10,8 +12,20 @@ from lkif_rank_causal_bench.results import load_results, save_results, update_re
 
 
 def run_grid(cfg: RunConfig) -> Path:
-    """Compute truth and algorithms, saving after each one; algorithms already saved are skipped."""
+    """Compute truth and algorithms, saving after each one; algorithms already saved are skipped.
+
+    options.samples_from loads stored samples instead of drawing them, e.g. to reuse exactly the data
+    of an earlier run on a machine whose linear algebra draws slightly different initial states.
+    """
     bench = Benchmark(cfg.system)
+    if "samples_from" in cfg.options:
+        X = np.load(cfg.options["samples_from"])
+        R = cfg.system.simulation.n_realisations
+        if X.shape[:2] != (cfg.system.grid.size, R):
+            raise ValueError(
+                f"{cfg.options['samples_from']} has shape {X.shape}, expected ({cfg.system.grid.size}, {R}, ...)"
+            )
+        bench.use_samples(X)
     for w in bench.warnings():
         print(f"[warning] {w}")
     out = Path(cfg.output)

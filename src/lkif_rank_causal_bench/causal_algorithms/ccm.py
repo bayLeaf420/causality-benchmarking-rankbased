@@ -33,19 +33,19 @@ def ccm_skill(source: np.ndarray, target: np.ndarray, E: int = 4, tau: int = 4, 
 
 
 def ccm_link(
-    X: np.ndarray, source: int, target: int, E: int = 4, tau: int = 4, theiler: int = 10
+    X: np.ndarray, source: int, target: int, E: int = 4, tau: int = 4, theiler: int = 10, demean_data: bool = True
 ) -> tuple[np.ndarray, np.ndarray]:
     """Skill per realisation: (target predicts source, source predicts target), each shape (R,)."""
-    Xd = demean(X)
+    Xd = demean(X) if demean_data else np.asarray(X, dtype=np.float64)
     fwd = [ccm_skill(Xd[r, source], Xd[r, target], E, tau, theiler) for r in range(Xd.shape[0])]
     rev = [ccm_skill(Xd[r, target], Xd[r, source], E, tau, theiler) for r in range(Xd.shape[0])]
     return np.array(fwd), np.array(rev)
 
 
-def _ccm_task(task: tuple[np.ndarray, int, int, int, int, int]) -> tuple[np.ndarray, np.ndarray]:
+def _ccm_task(task: tuple[np.ndarray, int, int, int, int, int, bool]) -> tuple[np.ndarray, np.ndarray]:
     """One grid point in a worker process."""
-    X, source, target, E, tau, theiler = task
-    return ccm_link(X, source, target, E, tau, theiler)
+    X, source, target, E, tau, theiler, demean_data = task
+    return ccm_link(X, source, target, E, tau, theiler, demean_data)
 
 
 class CCM(CausalAlgorithm):
@@ -53,8 +53,11 @@ class CCM(CausalAlgorithm):
 
     name = "ccm"
 
-    def __init__(self, E: int = 4, tau: int = 4, theiler: int = 10, workers: int | None = None) -> None:
-        """Set the embedding dimension, delay, Theiler window and worker processes (None = per core)."""
+    def __init__(
+        self, E: int = 4, tau: int = 4, theiler: int = 10, workers: int | None = None, demean: bool = True
+    ) -> None:
+        """Set the embedding dimension, delay, Theiler window, worker processes (None = per core) and demeaning."""
+        self.demean = demean
         self.E = E
         self.tau = tau
         self.theiler = theiler
@@ -70,7 +73,7 @@ class CCM(CausalAlgorithm):
     ) -> tuple[Estimate, Estimate | None]:
         """Both directions from one pass per point."""
         tasks = [
-            (np.asarray(X[i], dtype=np.float64), source, target, self.E, self.tau, self.theiler)
+            (np.asarray(X[i], dtype=np.float64), source, target, self.E, self.tau, self.theiler, self.demean)
             for i in range(X.shape[0])
         ]
         out = np.array(map_in_pool(_ccm_task, tasks, self.workers))  # (n_points, 2, R)

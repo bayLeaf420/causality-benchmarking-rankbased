@@ -10,12 +10,7 @@ from lkif_rank_causal_bench.plotting.experiment_figures import (
     sensitivity_figure,
 )
 from lkif_rank_causal_bench.plotting.grid_figures import Run, grid_figures, has_all_estimators
-from lkif_rank_causal_bench.plotting.overview_figures import (
-    axis_overview_figure,
-    confidence_figure,
-    overview_figure,
-    significance_figure,
-)
+from lkif_rank_causal_bench.plotting.overview_figures import axis_overview_figure, overview_figure
 from lkif_rank_causal_bench.results import load_results, merge_files
 
 # PCMCI and CCM of the default grid were saved in their own file
@@ -39,7 +34,7 @@ def make_all_figures(results_dir: Path = RESULTS, out_dir: Path = FIGURES) -> li
         written += grid_figures("wide", long, runs, out_dir)
     box = default_grid_results(results_dir)
     if has_all_estimators(box):
-        written += grid_figures("box", box, [Run("default grid", box, "o", True)], out_dir)
+        written += grid_figures("box", box, [Run("narrow grid", box, "o", True)], out_dir)
     sweeps = [results_dir / f"{n}.npz" for n in ("exp_noise", "exp_dt", "exp_realisations")]
     if all(p.exists() for p in sweeps):
         noise, dt, real = (load_results(p) for p in sweeps)
@@ -49,12 +44,7 @@ def make_all_figures(results_dir: Path = RESULTS, out_dir: Path = FIGURES) -> li
         lag_order_figure(load_results(results_dir / "exp_gc_lag_statespace.npz"), out_dir / "gc_lag_statespace.png")
         written.append(out_dir / "gc_lag_statespace.png")
     nums = report_numbers(results_dir)
-    for name, fn in (
-        ("overview", overview_figure),
-        ("overview_axes", axis_overview_figure),
-        ("significance", significance_figure),
-        ("confidence", confidence_figure),
-    ):
+    for name, fn in (("overview", overview_figure), ("overview_axes", axis_overview_figure)):
         fn(nums, out_dir / f"{name}.png")
         written.append(out_dir / f"{name}.png")
     ccc_settings_figure(out_dir / "ccc_window_sweep.png")

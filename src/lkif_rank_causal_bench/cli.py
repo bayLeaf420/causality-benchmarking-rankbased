@@ -3,6 +3,7 @@
 import argparse
 import time
 from collections.abc import Sequence
+from pathlib import Path
 
 from lkif_rank_causal_bench.causal_algorithms.ccc import IncompleteRunError
 from lkif_rank_causal_bench.config import load_run_config
@@ -14,8 +15,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="run one or more YAML configs in order")
     run.add_argument("configs", nargs="+", help="paths to configs/*.yaml")
-    sub.add_parser("figures", help="write docs/figures/*.png from results/")
-    sub.add_parser("numbers", help="write docs/report_numbers.json from results/")
+    for name, what in (("figures", "docs/figures/*.png"), ("numbers", "docs/report_numbers.json")):
+        p = sub.add_parser(name, help=f"write {what} from a results folder")
+        p.add_argument("--results", default="results", help="results folder (default: results)")
     return parser
 
 
@@ -38,9 +40,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "figures":
         from lkif_rank_causal_bench.plotting.report_figures import make_all_figures
 
-        make_all_figures()
+        make_all_figures(Path(args.results))
     elif args.command == "numbers":
         from lkif_rank_causal_bench.analysis.report_numbers import write_report_numbers
 
-        print(f"wrote {write_report_numbers()}")
+        print(f"wrote {write_report_numbers(Path(args.results))}")
     return 0

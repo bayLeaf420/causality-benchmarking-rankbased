@@ -8,7 +8,19 @@ import numpy as np
 from matplotlib.patches import Patch
 
 from lkif_rank_causal_bench.analysis.agreement import kendall
-from lkif_rank_causal_bench.plotting.style import C_CCC, C_GC, C_TE, FIG_W, INK, INK_2, SURFACE, save, tidy
+from lkif_rank_causal_bench.plotting.style import (
+    C_CCC,
+    C_CCM,
+    C_GC,
+    C_PCMCI,
+    C_TE,
+    FIG_W,
+    INK,
+    INK_2,
+    SURFACE,
+    save,
+    tidy,
+)
 
 # From claude_tests/logs/ccc_window_sweep.log: one realisation at beta = 0.5,
 # K = 1.3, mu = 2.0 (time span 60, 600 samples). (setting, forward, reverse)
@@ -105,9 +117,11 @@ def sweep_taus(
     ordered = sorted(labels, key=float)
 
     def tau_at(label: str, key: str) -> float:
-        """Tau for one sweep label (from base when it is the base label)."""
+        """Tau for one sweep label (from base when it is the base label); NaN where the key is missing."""
         if base is not None and label == base_label:
-            return kendall(base["truth"], base[key])
+            return kendall(base["truth"], base[key]) if key in base else float("nan")
+        if f"{label}/{key}" not in sweep:
+            return float("nan")
         truth = sweep[f"{label}/truth"] if f"{label}/truth" in sweep else sweep["truth"]
         return kendall(truth, sweep[f"{label}/{key}"])
 
@@ -117,49 +131,44 @@ def sweep_taus(
 def sensitivity_figure(
     noise: dict[str, Any], dt: dict[str, Any], realisations: dict[str, Any], base: dict[str, Any], path: Path
 ) -> None:
-    """Global tau against noise power, sampling interval and number of realisations."""
-    keys = ("gc_conditional", "te_conditional")
-    colours = {"gc_conditional": C_GC, "te_conditional": C_TE}
+    """Global tau against noise power, sampling interval and number of realisations, for every estimator."""
+    series = (
+        ("gc_conditional", "GC (conditional)", C_GC),
+        ("te_conditional", "TE (Kraskov)", C_TE),
+        ("ccc", "CCC", C_CCC),
+        ("pcmci", "PCMCI", C_PCMCI),
+        ("ccm", "CCM", C_CCM),
+    )
+    keys = tuple(k for k, _, _ in series)
     panels = [
         (sweep_taus(noise, base, "0.1", keys), "noise power $q = q_1 = q_2$"),
         (sweep_taus(dt, base, "0.1", keys), "sampling interval $\\Delta t$"),
-        (
-            sweep_taus(
-                {k: v for k, v in realisations.items() if not k.endswith(("/ccc", "/ccc_reverse"))}, None, None, keys
-            ),
-            "realisations $R$",
-        ),
+        (sweep_taus(realisations, None, None, keys), "realisations $R$"),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(FIG_W, 2.4), dpi=200, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_W, 2.6), dpi=200, sharey=True)
     for ax, ((xs, taus), xlabel) in zip(axes, panels, strict=True):
-        for key, vals in taus.items():
-            ax.plot(
-                xs, vals, color=colours[key], linewidth=2, marker="o", markersize=6, markeredgecolor=SURFACE, zorder=3
-            )
+        for key, _, colour in series:
+            vals = np.array(taus[key])
+            ok = np.isfinite(vals)
+            if ok.any():
+                ax.plot(
+                    np.array(xs)[ok],
+                    vals[ok],
+                    color=colour,
+                    linewidth=2,
+                    marker="o",
+                    markersize=5,
+                    markeredgecolor=SURFACE,
+                    zorder=3,
+                )
         ax.axhline(0, color=INK_2, linewidth=1.0, zorder=2)
         ax.set_xscale("log")
         ax.set_xticks(xs, [f"{x:g}" for x in xs])
         ax.minorticks_off()
         ax.set_xlabel(xlabel)
         tidy(ax)
-    ccc_rs = sorted({int(k.split("/")[0]) for k in realisations if k.endswith("/ccc")})
-    if ccc_rs:
-        axes[2].plot(
-            ccc_rs,
-            [kendall(realisations["ccc_truth"], realisations[f"{r}/ccc"]) for r in ccc_rs],
-            color=C_CCC,
-            linewidth=2,
-            marker="o",
-            markersize=6,
-            markeredgecolor=SURFACE,
-            zorder=3,
-        )
     axes[0].set_ylabel("Kendall $\\tau$ vs LKIF")
     fig.tight_layout(rect=(0, 0.1, 1, 1))
-    handles = [
-        Patch(facecolor=C_GC, label="GC (conditional)"),
-        Patch(facecolor=C_TE, label="TE (Kraskov)"),
-        Patch(facecolor=C_CCC, label="CCC"),
-    ]
-    fig.legend(handles=handles, loc="lower center", ncols=3, fontsize=8.5, bbox_to_anchor=(0.5, -0.02))
+    handles = [Patch(facecolor=c, label=lab) for _, lab, c in series]
+    fig.legend(handles=handles, loc="lower center", ncols=5, fontsize=8, bbox_to_anchor=(0.5, -0.02))
     save(fig, path)

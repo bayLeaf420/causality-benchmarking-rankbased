@@ -1,0 +1,21 @@
+# Install check on a tiny grid (2 x 2 x 2 points, 4 realisations, 300 samples): about a minute.
+extends: ../base.yaml
+name: smoke
+experiment: grid
+output: results_no_demean/smoke.npz
+system:
+  grid: {beta: [0.5, 1.5, 2], K: [1.0, 2.0, 2], mu: [0.5, 2.0, 2]}
+  simulation: {tau: [0.0, 30.0, 300], n_realisations: 4, sample_dtype: float64}
+algorithms:
+  - use: gc
+    params: {gaussian_te_key: te_gaussian, demean: false}
+  - use: gc_bivariate
+    params: {demean: false}
+  - use: te_kraskov
+    params: {demean: false, workers: null}
+  - use: te_kraskov_bivariate
+    params: {demean: false, workers: null}
+  - use: pcmci
+    params: {demean: false}
+  - use: ccm
+    params: {demean: false}
