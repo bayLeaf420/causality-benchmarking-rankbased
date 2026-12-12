@@ -1,0 +1,9 @@
+# other_estimators_smoke.py
+# run       : 2026-11-22T23:00:14+00:00
+# commit    : 01da75e+dirty
+# command   : python claude_tests/other_estimators_smoke.py
+# duration  : 8.9s
+# exit      : 0
+------------------------------------------------------------------------
+point 0: pcmci fwd 0.0053 (p=1.9e-01) rev 0.0027 (p=0.51) [3.9s]   ccm fwd 0.898 rev 0.905 [0.4s]
+point 215: pcmci fwd 0.0454 (p=1.0e-28) rev 0.0007 (p=0.86) [3.9s]   ccm fwd 0.992 rev 0.996 [0.5s]

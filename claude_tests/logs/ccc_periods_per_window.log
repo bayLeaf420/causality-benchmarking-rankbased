@@ -1,0 +1,17 @@
+# ccc_periods_per_window.py
+# run       : 2026-11-22T23:52:38+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/ccc_periods_per_window.py
+# duration  : 1.0s
+# exit      : 0
+------------------------------------------------------------------------
+     K  periods in past   ccc fwd   ccc rev  fwd>rev  tau vs truth   gc tau
+  0.40             1.28   -0.0008    0.1848     0.00        0.1067   0.4800
+  0.85             2.71   -0.0006    0.0310     0.28       -0.0267   0.7000
+  1.30             4.14    0.0213    0.0005     0.64        0.5333   0.8800
+  1.75             5.58    0.0294   -0.0127     0.72        0.6400   0.7533
+  2.20             7.01    0.0385   -0.0231     0.84        0.4333   0.4467
+
+K >= 0.40:  global tau = +0.3301   fwd>rev = 0.50   separation = 0.5x
+
+K >= 1.30:  global tau = +0.5121   fwd>rev = 0.73   separation = 2.5x

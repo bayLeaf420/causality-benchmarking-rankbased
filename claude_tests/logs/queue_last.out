@@ -1,0 +1,7 @@
+03:38:59 start exp_bootstrap_te_subsample
+running 1 script(s), logging to claude_tests/logs/
+  exp_bootstrap_te_subsample          1053.9s  ok  -> claude_tests/logs/exp_bootstrap_te_subsample.log
+
+1/1 ok
+03:56:33 end exp_bootstrap_te_subsample
+03:56:33 queue done

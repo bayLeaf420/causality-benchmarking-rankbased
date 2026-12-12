@@ -1,0 +1,16 @@
+# exp_default_grid_ccc.py
+# run       : 2026-11-22T18:52:14+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_default_grid_ccc.py
+# duration  : 431.5s
+# exit      : 0
+------------------------------------------------------------------------
+540 chunks of 32 calls, 489 already done, 51 to do, 4 workers
+  20/51 chunks,   2.8 min elapsed, last chunk 33s (1035 ms/call)
+  40/51 chunks,   5.6 min elapsed, last chunk 33s (1045 ms/call)
+  48/51 chunks,   6.7 min elapsed, last chunk 33s (1042 ms/call)
+  49/51 chunks,   7.2 min elapsed, last chunk 29s (906 ms/call)
+  50/51 chunks,   7.2 min elapsed, last chunk 29s (905 ms/call)
+  51/51 chunks,   7.2 min elapsed, last chunk 29s (902 ms/call)
+this run: 51 chunks in 7.2 min; 0 chunks remain
+complete. CCC kendall +0.391  spearman +0.566  pearson +0.493; reverse > forward at 0.162 of points

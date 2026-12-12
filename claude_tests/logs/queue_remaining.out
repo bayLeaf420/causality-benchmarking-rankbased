@@ -1,0 +1,70 @@
+00:40:46 queue start
+00:40:46 start exp_noise
+running 1 script(s), logging to claude_tests/logs/
+  exp_noise                           1189.1s  ok  -> claude_tests/logs/exp_noise.log
+
+1/1 ok
+01:00:35 end exp_noise
+01:00:35 start exp_stationary
+running 1 script(s), logging to claude_tests/logs/
+  exp_stationary                       369.6s  ok  -> claude_tests/logs/exp_stationary.log
+
+1/1 ok
+01:06:45 end exp_stationary
+01:06:45 start exp_outside_box
+running 1 script(s), logging to claude_tests/logs/
+  exp_outside_box                      458.0s  ok  -> claude_tests/logs/exp_outside_box.log
+
+1/1 ok
+01:14:23 end exp_outside_box
+01:14:23 start exp_extra_ccc
+running 1 script(s), logging to claude_tests/logs/
+  exp_extra_ccc                          0.9s  EXIT 1  -> claude_tests/logs/exp_extra_ccc.log
+
+0/1 ok; failed: exp_extra_ccc
+01:14:24 end exp_extra_ccc
+01:14:24 start exp_extra_ccc
+running 1 script(s), logging to claude_tests/logs/
+  exp_extra_ccc                          0.8s  EXIT 1  -> claude_tests/logs/exp_extra_ccc.log
+
+0/1 ok; failed: exp_extra_ccc
+01:14:25 end exp_extra_ccc
+01:14:25 start exp_dt
+running 1 script(s), logging to claude_tests/logs/
+  exp_dt                               839.7s  ok  -> claude_tests/logs/exp_dt.log
+
+1/1 ok
+01:28:24 end exp_dt
+01:28:24 start exp_realisations
+running 1 script(s), logging to claude_tests/logs/
+  exp_realisations                    1012.3s  ok  -> claude_tests/logs/exp_realisations.log
+
+1/1 ok
+01:45:17 end exp_realisations
+01:45:17 start exp_false_positives
+running 2 script(s), logging to claude_tests/logs/
+  exp_false_positives                  444.9s  ok  -> claude_tests/logs/exp_false_positives.log
+  exp_false_positives_te               804.3s  ok  -> claude_tests/logs/exp_false_positives_te.log
+
+2/2 ok
+02:06:06 end exp_false_positives
+02:06:06 start exp_bootstrap
+running 2 script(s), logging to claude_tests/logs/
+  exp_bootstrap                        621.1s  ok  -> claude_tests/logs/exp_bootstrap.log
+  exp_bootstrap_te                    1214.6s  ok  -> claude_tests/logs/exp_bootstrap_te.log
+
+2/2 ok
+02:36:42 end exp_bootstrap
+02:36:42 start exp_other_estimators
+running 1 script(s), logging to claude_tests/logs/
+  exp_other_estimators                 465.2s  ok  -> claude_tests/logs/exp_other_estimators.log
+
+1/1 ok
+02:44:27 end exp_other_estimators
+02:44:27 start exp_other_estimators
+running 1 script(s), logging to claude_tests/logs/
+  exp_other_estimators                   1.3s  ok  -> claude_tests/logs/exp_other_estimators.log
+
+1/1 ok
+02:44:28 end exp_other_estimators
+02:44:28 queue done

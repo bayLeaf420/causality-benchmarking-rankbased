@@ -1,0 +1,5 @@
+points whose GPU-script samples differ from local: [213]
+points whose server CPU-job GC differs from GC on local samples: [213]
+same set: True
+  point 213: (beta, K, mu) = [2.25 2.6  1.7 ], GC local 0.4279, server 0.4267
+stationary truth: max rel diff 4.4e-16

@@ -1,0 +1,13 @@
+02:48:13 start exp_extra_ccc
+running 1 script(s), logging to claude_tests/logs/
+  exp_extra_ccc                       2229.9s  ok  -> claude_tests/logs/exp_extra_ccc.log
+
+1/1 ok
+03:25:23 end exp_extra_ccc
+03:25:23 start exp_extra_ccc
+running 1 script(s), logging to claude_tests/logs/
+  exp_extra_ccc                          1.6s  ok  -> claude_tests/logs/exp_extra_ccc.log
+
+1/1 ok
+03:25:25 end exp_extra_ccc
+03:25:25 queue done

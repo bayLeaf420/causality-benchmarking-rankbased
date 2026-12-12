@@ -1,0 +1,17 @@
+# lkif_structure_probe.py
+# run       : 2026-11-22T23:52:47+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/lkif_structure_probe.py
+# duration  : 3.8s
+# exit      : 0
+------------------------------------------------------------------------
+integral of normalised flow over [0,10]:
+ [[ 0.      0.7305  0.      0.    ]
+ [10.      5.0981  0.      0.    ]
+ [ 0.      4.1714  0.      0.    ]
+ [ 0.      0.      0.      0.    ]]
+row/col meaning: entry (i,j) = T(i->j)
+T(x3->x2) i.e. (2,1): 4.171386272508503    T(x2->x3) i.e. (1,2): 0.0
+grid shape (3, 3, 3, 4, 4) finite: True
+T(2->1) slice over beta (K,mu fixed idx0): [0.0501 1.3631 1.0754]
+colsums at t0: [0. 1. 0. 0.]

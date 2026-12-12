@@ -1,0 +1,10 @@
+# batch_size_bitwise.py
+# run       : 2026-11-22T23:25:47+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/batch_size_bitwise.py
+# duration  : 12.2s
+# exit      : 0
+------------------------------------------------------------------------
+GC point 0: batch4 == batch1 bitwise: False  (diff 2.2e-16)
+GC point 107: batch4 == batch1 bitwise: False  (diff -1.1e-15)
+CCC point 0, 10 realisations, batch 10 == stored (batch 32): True 0.0

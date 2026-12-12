@@ -1,0 +1,11 @@
+# exp_stationary.py
+# run       : 2026-11-22T19:30:35+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_stationary.py
+# duration  : 369.6s
+# exit      : 0
+------------------------------------------------------------------------
+stationary, beta2 = 0.1: truth range [0.258, 0.497], null max 0.0e+00  (6.1 min)
+GC conditional               tau +0.472  per-axis(b,K,mu) -0.18 +0.22 +1.00  rev>fwd 0.000  median fwd 0.2098
+GC bivariate                 tau +0.341  per-axis(b,K,mu) +0.35 +0.21 +0.30  rev>fwd 0.000  median fwd 0.4105
+TE conditional (Kraskov)     tau +0.324  per-axis(b,K,mu) -0.30 +0.22 +0.99  rev>fwd 0.000  median fwd 0.0941

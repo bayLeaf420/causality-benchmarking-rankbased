@@ -1,0 +1,13 @@
+# exp_extra_ccc.py
+# run       : 2026-11-22T21:55:23+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_extra_ccc.py
+# duration  : 1.6s
+# exit      : 0
+------------------------------------------------------------------------
+CCC (640, 64, 200, 8, 1e-06): 136 chunks of 32, 0 to do, 6 workers
+exp_stationary: complete
+  CCC (10 realisations)        tau +0.345  per-axis(b,K,mu) -0.11 +0.21 +0.77  rev>fwd 0.204  median fwd 0.0431
+CCC (640, 64, 200, 8, 1e-06): 136 chunks of 32, 0 to do, 6 workers
+exp_outside_box: complete
+  CCC (10 realisations)        tau -0.415  per-axis(b,K,mu) -0.20 -0.43 -0.31  rev>fwd 1.000  median fwd 0.0052

@@ -1,0 +1,7 @@
+devices: [CpuDevice(id=0)]
+settings (640, 64, 200, 8, 1e-06); timing on cpu:0 (first call includes compilation)
+  batch      4: first     9.8 s, second    7.19 s =  1798.58 ms per item
+  batch      8: first    15.7 s, second   13.79 s =  1723.69 ms per item
+forward: 4 items vs stored CPU CCC: max |diff| 0.00e+00, items differing > 1e-6: 0
+reverse: 4 items vs stored CPU CCC: max |diff| 0.00e+00, items differing > 1e-6: 0
+same 4 items on this machine's CPU: max |GPU - CPU| 0.00e+00, max |CPU - stored| 0.00e+00

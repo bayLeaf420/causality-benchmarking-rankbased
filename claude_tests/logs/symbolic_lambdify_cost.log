@@ -1,0 +1,9 @@
+# symbolic_lambdify_cost.py
+# run       : 2026-11-22T23:52:59+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/symbolic_lambdify_cost.py
+# duration  : 3.6s
+# exit      : 0
+------------------------------------------------------------------------
+(3,2) len=193 lambdify=0.1s val=-0.30067468594113794
+(2,1) len=195078 lambdify=0.2s val=0.23311388657810975

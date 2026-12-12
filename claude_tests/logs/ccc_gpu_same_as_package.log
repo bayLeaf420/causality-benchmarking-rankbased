@@ -1,0 +1,2 @@
+dt_sweep 0.4: shape (216, 40, 4, 376), bit-identical: True
+noise_sweep 0.01: shape (8, 40, 4, 1500), bit-identical: True

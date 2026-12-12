@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/tej/Documents/CCC_Python/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/tej/Documents/CCC_Python
+configfile: pyproject.toml
+plugins: jaxtyping-0.3.11
+collecting ... collected 23 items / 22 deselected / 1 selected
+
+tests/test_causal_algorithms.py::test_rank_transform_gives_equal_frequency_ccc_bins PASSED [100%]
+
+======================= 1 passed, 22 deselected in 1.52s =======================

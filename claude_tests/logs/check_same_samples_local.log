@@ -1,0 +1,7 @@
+realisation prefix (first 40 of 80 = 40-realisation draw): OK
+wide_short   points [0, 31, 62, 93, 124]: max rel diff 1.6e-15  OK
+wide_long    points [0, 31, 62, 93, 124]: max rel diff 0.0e+00  OK
+default_grid points [0, 53, 107, 161, 215]: max rel diff 1.3e-15  OK
+stationary   points [0, 53, 107, 161, 215]: max rel diff 2.2e-16  OK
+outside_box  points [0, 53, 107, 161, 215]: max rel diff 0.0e+00  OK
+all samples match the stored runs

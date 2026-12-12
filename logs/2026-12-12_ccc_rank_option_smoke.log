@@ -1,0 +1,3 @@
+raw  [0.00794753]
+rank [0.00707584]
+rank(log X) == rank(X): True

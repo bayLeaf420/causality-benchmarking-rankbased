@@ -1,0 +1,18 @@
+# exp_default_grid_gc.py
+# run       : 2026-11-22T16:14:40+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_default_grid_gc.py
+# duration  : 51.7s
+# exit      : 0
+------------------------------------------------------------------------
+grid (6, 6, 6)  ->  216 points, 40 realisations x 1500 samples, dt = 0.1001
+computing LKIF ground truth ...
+sampling trajectories ...
+estimating GC / TE on (216, 40, 4, 1500) ...
+truth + GC took 50.1s
+saved results/default_grid_samples.npy (216, 40, 4, 1500) (207 MB)
+saved results/default_grid.npz
+truth range [0.411, 0.515], null max 0.0e+00
+gc_conditional   kendall +0.306  spearman +0.455  pearson +0.403
+gc_bivariate     kendall -0.037  spearman -0.059  pearson +0.012
+gc reverse > forward at 0.000 of points

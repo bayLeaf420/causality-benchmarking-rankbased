@@ -1,0 +1,24 @@
+# lkif_symbolic_vs_ode.py
+# run       : 2026-10-21T17:50:59+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/lkif_symbolic_vs_ode.py
+# duration  : 30.5s
+# exit      : 0
+------------------------------------------------------------------------
+symbolic lambdify+eval of all 16 entries: 28.7s
+raw flow, ODE route:
+ [[ 0.        0.097766 -0.        0.      ]
+ [-0.071507 -0.5      -0.        0.      ]
+ [-0.        0.233114  0.        0.344976]
+ [ 0.        0.       -0.300675 -0.      ]]
+raw flow, symbolic route:
+ [[ 0.        0.097766  0.        0.      ]
+ [-0.071507 -0.5       0.        0.      ]
+ [ 0.        0.233114  0.        0.344976]
+ [ 0.        0.       -0.300675  0.      ]]
+max abs diff: 1.1102230246251565e-16
+normalised (ODE route):
+ [[0.       0.117665 0.       0.      ]
+ [1.       0.601772 0.       0.      ]
+ [0.       0.280563 0.       1.      ]
+ [0.       0.       1.       0.      ]]

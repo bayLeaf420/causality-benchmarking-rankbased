@@ -1,0 +1,48 @@
+# refactor_equivalence.py
+# run       : 2026-11-23T00:07:37+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/refactor_equivalence.py
+# duration  : 102.4s
+# exit      : 0
+------------------------------------------------------------------------
+samples and truth
+  OK   default-grid samples (all points)              max |diff| 0.0e+00
+  OK   default-grid truth                             max |diff| 0.0e+00
+  OK   default-grid truth_null                        max |diff| 0.0e+00
+  OK   default-grid truth_raw                         max |diff| 0.0e+00
+  OK   default-grid lkif_full                         max |diff| 0.0e+00
+  OK   default-grid lkif_raw_full                     max |diff| 0.0e+00
+  OK   stationary truth                               max |diff| 0.0e+00
+GC, TE, CCC at one point
+  OK   GC R=40 float64, point 0                       max |diff| 0.0e+00
+  OK   GC R=40 float64, point 107                     max |diff| 0.0e+00
+  OK   GC R=10, point 0                               max |diff| 0.0e+00
+  OK   GC reverse R=10, point 0                       max |diff| 0.0e+00
+  OK   GC bivariate R=10, point 0                     max |diff| 0.0e+00
+  OK   TE R=10, point 0                               max |diff| 0.0e+00
+  OK   TE reverse R=10, point 0                       max |diff| 0.0e+00
+  OK   CCC per realisation R=10, point 0              max |diff| 0.0e+00
+  OK   CCC reverse per realisation R=10, point 0      max |diff| 0.0e+00
+  OK   GC R=10, point 107                             max |diff| 0.0e+00
+  OK   GC reverse R=10, point 107                     max |diff| 0.0e+00
+  OK   GC bivariate R=10, point 107                   max |diff| 0.0e+00
+  OK   TE R=10, point 107                             max |diff| 0.0e+00
+  OK   TE reverse R=10, point 107                     max |diff| 0.0e+00
+  OK   CCC per realisation R=10, point 107            max |diff| 0.0e+00
+  OK   CCC reverse per realisation R=10, point 107    max |diff| 0.0e+00
+PCMCI and CCM at one point (stored at R = 40)
+  OK   PCMCI, point 107                               max |diff| 0.0e+00
+  OK   PCMCI p, point 107                             max |diff| 0.0e+00
+  OK   PCMCI reverse, point 107                       max |diff| 0.0e+00
+  OK   CCM, point 107                                 max |diff| 0.0e+00
+  OK   CCM reverse, point 107                         max |diff| 0.0e+00
+exact GC and lag order
+  OK   exact GC, whole grid                           max |diff| 0.0e+00
+  OK   GC lag 2, point 107                            max |diff| 0.0e+00
+  OK   GC lag 8, point 107                            max |diff| 0.0e+00
+bootstrap generator order
+  OK   first 20 CCC bootstrap replicates              max |diff| 0.0e+00
+report numbers
+  OK   docs/report_numbers.json identical
+
+ALL BITWISE IDENTICAL

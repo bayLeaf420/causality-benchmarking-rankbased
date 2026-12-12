@@ -1,0 +1,9 @@
+# solver_pointwise_scan.py
+# run       : 2026-10-21T17:51:41+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/solver_pointwise_scan.py
+# duration  : 2.9s
+# exit      : 0
+------------------------------------------------------------------------
+scanning 125 points at rtol=1e-6 atol=1e-9 max_steps=100k ...
+failures: 0/125

@@ -1,0 +1,8 @@
+# solver_grid_steps.py
+# run       : 2026-11-22T23:52:56+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/solver_grid_steps.py
+# duration  : 3.2s
+# exit      : 0
+------------------------------------------------------------------------
+max_steps=   100000: OK (2.1s) truth range [0.0133, 0.5212]

@@ -1,0 +1,11 @@
+# Narrow grid, CCC only, on rank-transformed series (equal-frequency bins); same stored samples as ../default_grid.yaml.
+extends: ../default_grid.yaml
+output: results_ccc_rank/default_grid.npz
+save_samples: null
+options:
+  samples_from: results/default_grid_samples.npy
+algorithms:
+  - use: ccc
+    key: ccc_rank
+    reverse_key: ccc_rank_reverse
+    params: {rank: true, workers: 4, parts_dir: results_ccc_rank/default_grid_ccc_parts, stop_after: 3180}

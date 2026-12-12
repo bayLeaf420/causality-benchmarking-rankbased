@@ -1,0 +1,12 @@
+devices: [CpuDevice(id=0)]; windows fixed in time; batch 8 per device
+noise_sweep 0.01: already saved, skipped
+noise_sweep 0.03: already saved, skipped
+noise_sweep 0.3: already saved, skipped
+noise_sweep 1.0: already saved, skipped
+dt_sweep 0.05: windows (1280, 128, 400), 32 CCC calls
+dt_sweep 0.05: saved after 216 s  ccc                          tau +0.571  per-axis(b,K,mu) +nan +nan +nan  rev>fwd 0.250  median fwd 0.0070
+dt_sweep 0.2: windows (320, 32, 100), 32 CCC calls
+dt_sweep 0.2: saved after 18 s  ccc                          tau +0.571  per-axis(b,K,mu) +nan +nan +nan  rev>fwd 0.375  median fwd -0.0019
+dt_sweep 0.4: windows (160, 16, 50), 32 CCC calls
+dt_sweep 0.4: saved after 7 s  ccc                          tau +0.286  per-axis(b,K,mu) +nan +nan +nan  rev>fwd 0.375  median fwd -0.0195
+CCC sweeps done

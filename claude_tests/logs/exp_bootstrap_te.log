@@ -1,0 +1,23 @@
+# exp_bootstrap_te.py
+# run       : 2026-11-22T20:46:27+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_bootstrap_te.py
+# duration  : 1214.6s
+# exit      : 0
+------------------------------------------------------------------------
+replicate 1: global tau -0.194 (1.7 min)
+replicate 2: global tau -0.174 (3.3 min)
+replicate 3: global tau -0.190 (5.0 min)
+replicate 4: global tau -0.209 (6.7 min)
+replicate 5: global tau -0.175 (8.4 min)
+replicate 6: global tau -0.163 (10.1 min)
+replicate 7: global tau -0.179 (11.8 min)
+replicate 8: global tau -0.192 (13.5 min)
+replicate 9: global tau -0.197 (15.2 min)
+replicate 10: global tau -0.196 (16.9 min)
+replicate 11: global tau -0.218 (18.5 min)
+replicate 12: global tau -0.192 (20.2 min)
+TE tau global     -0.018  bootstrap range [-0.215, -0.166]  (B = 12)
+TE tau along beta -0.326  bootstrap range [-0.541, -0.496]  (B = 12)
+TE tau along K    -0.130  bootstrap range [-0.178, -0.152]  (B = 12)
+TE tau along mu   +0.959  bootstrap range [+0.140, +0.335]  (B = 12)

@@ -1,0 +1,27 @@
+# exp_bootstrap_te_subsample.py
+# run       : 2026-11-22T22:08:59+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_bootstrap_te_subsample.py
+# duration  : 1053.9s
+# exit      : 0
+------------------------------------------------------------------------
+subsample 1: global tau -0.057 (1.5 min)
+subsample 2: global tau -0.058 (3.0 min)
+subsample 3: global tau -0.052 (4.4 min)
+subsample 4: global tau -0.057 (6.0 min)
+subsample 5: global tau -0.053 (7.5 min)
+subsample 6: global tau -0.056 (9.0 min)
+subsample 7: global tau -0.058 (10.4 min)
+subsample 8: global tau -0.056 (11.3 min)
+subsample 9: global tau -0.061 (12.1 min)
+subsample 10: global tau -0.061 (12.9 min)
+subsample 11: global tau -0.056 (13.6 min)
+subsample 12: global tau -0.060 (14.4 min)
+subsample 13: global tau -0.059 (15.2 min)
+subsample 14: global tau -0.059 (16.0 min)
+subsample 15: global tau -0.057 (16.8 min)
+subsample 16: global tau -0.060 (17.5 min)
+TE tau global     R=40 -0.018   R=20 subsamples: mean -0.057, 2.5-97.5 % [-0.061, -0.052]  (B = 16)
+TE tau along beta R=40 -0.326   R=20 subsamples: mean -0.439, 2.5-97.5 % [-0.465, -0.401]  (B = 16)
+TE tau along K    R=40 -0.130   R=20 subsamples: mean -0.130, 2.5-97.5 % [-0.132, -0.130]  (B = 16)
+TE tau along mu   R=40 +0.959   R=20 subsamples: mean +0.877, 2.5-97.5 % [+0.857, +0.899]  (B = 16)

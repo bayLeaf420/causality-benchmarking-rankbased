@@ -1,0 +1,13 @@
+# false_positive_rank_rule.py
+# run       : 2026-11-22T20:36:54+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/false_positive_rank_rule.py
+# duration  : 0.1s
+# exit      : 0
+------------------------------------------------------------------------
+GC trial-shuffle forward           p<0.05: 0.000   p<=0.05: 1.000   median p 0.050
+GC trial-shuffle reverse           p<0.05: 0.000   p<=0.05: 0.060   median p 0.500
+TE trial-shuffle forward (27 pts)  p<0.05: 0.000   p<=0.05: 1.000   median p 0.050
+TE trial-shuffle reverse (27 pts)  p<0.05: 0.000   p<=0.05: 0.926   median p 0.050
+GC reverse: observed median -9.66e-06, surrogate median -9.76e-06
+GC reverse: fraction of points where observed exceeds every surrogate 0.060

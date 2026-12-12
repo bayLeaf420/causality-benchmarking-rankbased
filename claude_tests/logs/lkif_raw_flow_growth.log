@@ -1,0 +1,13 @@
+# lkif_raw_flow_growth.py
+# run       : 2026-11-22T23:52:43+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/lkif_raw_flow_growth.py
+# duration  : 3.9s
+# exit      : 0
+------------------------------------------------------------------------
+raw |T(x2->v1)| vs tau (beta=0.25, K=2.2, mu=2.25):
+   tau=  1.0: raw(2,1)=     +0.4251   Sigma[1,1]=1.1352e+00 Sigma[2,2]=4.2652e-02
+   tau= 10.0: raw(2,1)=     +0.3075   Sigma[1,1]=5.8971e+00 Sigma[2,2]=1.6576e-01
+   tau= 30.0: raw(2,1)=     +0.3096   Sigma[1,1]=1.4100e+01 Sigma[2,2]=3.7226e-01
+   tau= 60.0: raw(2,1)=     +0.2871   Sigma[1,1]=2.5941e+01 Sigma[2,2]=6.8195e-01
+RAW grid max_steps=100000: OK (2.1s)

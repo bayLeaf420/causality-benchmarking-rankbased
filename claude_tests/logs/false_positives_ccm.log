@@ -1,0 +1,44 @@
+=== false_positives_ccm (significance_algorithm) -> results/exp_false_positives_ccm.npz
+ccm surrogate 1/19
+ccm surrogate 2/19
+ccm surrogate 3/19
+ccm surrogate 4/19
+ccm surrogate 5/19
+ccm surrogate 6/19
+ccm surrogate 7/19
+ccm surrogate 8/19
+ccm surrogate 9/19
+ccm surrogate 10/19
+ccm surrogate 11/19
+ccm surrogate 12/19
+ccm surrogate 13/19
+ccm surrogate 14/19
+ccm surrogate 15/19
+ccm surrogate 16/19
+ccm surrogate 17/19
+ccm surrogate 18/19
+ccm surrogate 19/19
+ccm_rev surrogate 1/19
+ccm_rev surrogate 2/19
+ccm_rev surrogate 3/19
+ccm_rev surrogate 4/19
+ccm_rev surrogate 5/19
+ccm_rev surrogate 6/19
+ccm_rev surrogate 7/19
+ccm_rev surrogate 8/19
+ccm_rev surrogate 9/19
+ccm_rev surrogate 10/19
+ccm_rev surrogate 11/19
+ccm_rev surrogate 12/19
+ccm_rev surrogate 13/19
+ccm_rev surrogate 14/19
+ccm_rev surrogate 15/19
+ccm_rev surrogate 16/19
+ccm_rev surrogate 17/19
+ccm_rev surrogate 18/19
+ccm_rev surrogate 19/19
+ccm_p_surrogate          significant at 0.05: 1.000
+ccm_paired_p             significant at 0.05: 0.282
+ccm_rev_p_surrogate      significant at 0.05: 1.000
+ccm_rev_paired_p         significant at 0.05: 0.639
+=== false_positives_ccm: wrote results/exp_false_positives_ccm.npz in 16.8 min

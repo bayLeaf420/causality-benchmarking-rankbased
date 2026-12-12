@@ -1,0 +1,8 @@
+benchmark_ccc: CCC copied (ccc, ccc_reverse, ccc_per_realisation, ccc_sem)
+benchmark_ccc_long: CCC copied (ccc, ccc_reverse, ccc_per_realisation, ccc_sem)
+default_grid: CCC copied (ccc, ccc_reverse, ccc_per_realisation, ccc_reverse_per_realisation, ccc_sem, ccc_reverse_sem)
+exp_stationary: CCC copied (ccc, ccc_reverse, ccc_per_realisation, ccc_reverse_per_realisation)
+exp_outside_box: CCC copied (ccc, ccc_reverse, ccc_per_realisation, ccc_reverse_per_realisation)
+exp_noise: GPU CCC added for ['0.01', '0.03', '0.3', '1.0'] (windows fixed in time)
+exp_dt: GPU CCC added for ['0.05', '0.2', '0.4'] (windows fixed in time)
+exp_realisations: CCC subsets R = 10, 20, 40 from the narrow-grid run

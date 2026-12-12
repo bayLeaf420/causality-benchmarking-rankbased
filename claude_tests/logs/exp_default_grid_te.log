@@ -1,0 +1,21 @@
+# exp_default_grid_te.py
+# run       : 2026-11-22T18:59:31+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_default_grid_te.py
+# duration  : 395.0s
+# exit      : 0
+------------------------------------------------------------------------
+  24/216 points, 0.8 min
+  48/216 points, 1.5 min
+  72/216 points, 2.2 min
+  96/216 points, 2.9 min
+  120/216 points, 3.7 min
+  144/216 points, 4.4 min
+  168/216 points, 5.1 min
+  192/216 points, 5.9 min
+  216/216 points, 6.6 min
+saved TE into results/default_grid.npz after 6.6 min
+te_conditional   kendall -0.018  spearman -0.014  pearson +0.017  reverse > forward at 0.000 of points
+te_bivariate     kendall +0.080  spearman +0.100  pearson +0.233  reverse > forward at 0.000 of points
+te_conditional / (gc/2): median 0.941, range [0.066, 2.318]
+rank agreement TE vs GC: kendall +0.665

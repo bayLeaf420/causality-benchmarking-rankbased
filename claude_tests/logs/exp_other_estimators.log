@@ -1,0 +1,10 @@
+# exp_other_estimators.py
+# run       : 2026-11-22T21:14:27+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_other_estimators.py
+# duration  : 1.3s
+# exit      : 0
+------------------------------------------------------------------------
+PCMCI |partial corr|         tau +0.129  per-axis(b,K,mu) +0.18 +0.00 +0.40  rev>fwd 0.088  median fwd 0.0187
+CCM skill                    tau +0.331  per-axis(b,K,mu) -0.03 -0.10 +0.87  rev>fwd 0.681  median fwd 0.9796
+PCMCI significant at 0.05: forward 0.806  reverse 0.111

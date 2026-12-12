@@ -1,0 +1,18 @@
+noise sweep  (new, raw data; [old, demeaned] where it exists)
+  0.01  gc -0.07 [-0.17]  gc_biv +0.12 [+0.13]  te -0.44 [-0.41]  te_biv -0.20  pcmci -0.13  ccm -0.01  CCC -0.07 (rev>fwd 21%, windows [640, 64, 200])
+  0.03  gc +0.05 [-0.01]  gc_biv +0.07 [+0.13]  te -0.37 [-0.32]  te_biv -0.02  pcmci -0.02  ccm +0.05  CCC +0.10 (rev>fwd 18%, windows [640, 64, 200])
+  0.1   gc +0.32 [+0.31]  gc_biv -0.09 [-0.04]  te -0.05 [-0.02]  te_biv +0.07 [+0.08]  pcmci +0.10  ccm +0.22  CCC +0.39 (rev>fwd 16%, windows [640, 64, 200])
+  0.3   gc +0.54 [+0.54]  gc_biv -0.19 [-0.17]  te +0.20 [+0.21]  te_biv +0.05  pcmci +0.18  ccm +0.33  CCC +0.60 (rev>fwd 15%, windows [640, 64, 200])
+  1.0   gc +0.62 [+0.62]  gc_biv -0.20 [-0.19]  te +0.29 [+0.29]  te_biv +0.05  pcmci +0.21  ccm +0.36  CCC +0.65 (rev>fwd 15%, windows [640, 64, 200])
+dt sweep  (new, raw data; [old, demeaned] where it exists)
+  0.05  gc +0.25 [+0.24]  gc_biv +0.04 [+0.14]  te -0.12 [-0.09]  te_biv +0.18  pcmci +0.01  ccm +0.28  CCC +0.34 (rev>fwd 17%, windows [1280, 128, 400])
+  0.1   gc +0.32 [+0.31]  gc_biv -0.09 [-0.04]  te -0.05 [-0.02]  te_biv +0.07 [+0.08]  pcmci +0.10  ccm +0.22  CCC +0.39 (rev>fwd 16%, windows [640, 64, 200])
+  0.2   gc +0.43 [+0.41]  gc_biv -0.16 [-0.16]  te +0.03 [+0.08]  te_biv -0.11  pcmci +0.16  ccm +0.20  CCC +0.38 (rev>fwd 17%, windows [320, 32, 100])
+  0.4   gc +0.62 [+0.58]  gc_biv -0.03 [-0.08]  te +0.29 [+0.31]  te_biv -0.37  pcmci +0.22  ccm +0.19  CCC +0.37 (rev>fwd 17%, windows [160, 16, 50])
+realisations (GC and TE; new first-R subsets of the narrow-grid draw, old from seed 1):
+  R=10 gc_conditional +0.32 [+0.30]  te_conditional -0.13 [-0.09]
+  R=20 gc_conditional +0.32 [+0.31]  te_conditional -0.10 [-0.06]
+  R=40 gc_conditional +0.32 [+0.31]  te_conditional -0.05 [-0.02]
+  R=80 gc_conditional +0.32 [+0.30]  te_conditional -0.02 [+0.02]
+lag order (conditional GC): p=1 +0.12 [+0.13]  p=2 +0.32 [+0.31]  p=3 +0.41 [+0.39]  p=4 +0.45 [+0.43]  p=6 +0.50 [+0.48]  p=8 +0.52 [+0.51]
+lag-2 / exact GC, median: new 23.6 [old 21.7]

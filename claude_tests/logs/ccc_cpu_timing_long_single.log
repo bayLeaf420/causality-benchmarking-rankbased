@@ -1,0 +1,7 @@
+single thread: True
+Xg (8, 4, 4, 1500), settings (640, 64, 200) bins (8, 8), 32 calls per batch
+compile  :    3.5s wall, cpu/wall = 0.99
+execute 0:   26.4s wall,    825 ms per call, cpu/wall = 1.00
+execute 1:   26.3s wall,    821 ms per call, cpu/wall = 1.00
+values:
+peak RSS 488 MB

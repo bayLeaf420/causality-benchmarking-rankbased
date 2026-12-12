@@ -1,0 +1,6 @@
+devices: [CpuDevice(id=0)]
+sampler: max |regenerated - stored| at 8 points 9.5e-07 (scale 19.7)
+CCC (640, 64, 200, 8, 1e-06); timing on cpu:0 (first call includes compilation)
+  batch      4: first     6.5 s, second    7.22 s =  1805.24 ms/item
+CCC forward: 4 items vs stored CPU CCC: max |diff| 0.00e+00, items differing > 1e-6: 0
+CCC reverse: 4 items vs stored CPU CCC: max |diff| 0.00e+00, items differing > 1e-6: 0

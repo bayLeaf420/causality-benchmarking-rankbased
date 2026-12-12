@@ -21,6 +21,14 @@ class IncompleteRunError(RuntimeError):
     """Raised when a resumable run stopped on its time limit; run it again to continue."""
 
 
+def rank_transform(pairs: np.ndarray) -> np.ndarray:
+    """Map each series to its empirical CDF, so equal-width bins become equal-frequency."""
+    from scipy.stats import rankdata
+
+    ranks = rankdata(pairs, axis=-1)  # [n, 2, T] -> [n, 2, T] ranks 1..T, ties averaged
+    return (ranks / pairs.shape[-1]).astype(pairs.dtype)  # ranks -> (0, 1]
+
+
 def ccc_chunk(pairs: np.ndarray, settings: tuple[int, int, int, int, float]) -> np.ndarray:
     """CCC of each (cause, effect) row pair, pairs of shape (n, 2, T) in float32."""
     import jax
@@ -70,14 +78,16 @@ class CCC(CausalAlgorithm):
         workers: int = 0,
         parts_dir: str | None = None,
         stop_after: float | None = None,
+        rank: bool = False,
     ) -> None:
-        """Set the CCC windows and bins, realisations used, chunking and parallel execution."""
+        """Set the CCC windows and bins, realisations used, chunking, parallel execution and ranking."""
         self.settings = (past, present, jump, bins, tolerance)
         self.n_realisations = n_realisations
         self.chunk = chunk
         self.workers = workers
         self.parts_dir = parts_dir
         self.stop_after = stop_after
+        self.rank = rank  # rank-transform inputs so CCC's equal-width bins become equal-frequency
 
     def estimate(self, X: np.ndarray, source: int, target: int, indices: np.ndarray) -> Estimate:
         """Single direction; estimate_both is the efficient path."""
@@ -90,6 +100,8 @@ class CCC(CausalAlgorithm):
         """Per-realisation CCC in both directions, in-process or in resumable worker processes."""
         R = X.shape[1] if self.n_realisations is None else min(self.n_realisations, X.shape[1])
         pairs = np.asarray(X[:, :R][:, :, [source, target]], dtype=np.float32)
+        if self.rank:
+            pairs = rank_transform(pairs)  # [n, R, 2, T] -> same shape, values in (0, 1]
         directions = ["fwd", "rev"] if reverse else ["fwd"]
         if self.workers > 0:
             results = self._parallel(pairs, directions)

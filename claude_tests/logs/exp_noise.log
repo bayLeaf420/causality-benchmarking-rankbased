@@ -1,0 +1,18 @@
+# exp_noise.py
+# run       : 2026-11-22T19:10:46+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_noise.py
+# duration  : 1189.1s
+# exit      : 0
+------------------------------------------------------------------------
+q = 0.01: already saved, skipped
+q = 0.03: truth range [0.406, 0.515]  (6.4 min)
+  GC conditional               tau -0.007  per-axis(b,K,mu) -0.41 -0.56 +1.00  rev>fwd 0.000  median fwd 0.2304
+  TE conditional (Kraskov)     tau -0.316  per-axis(b,K,mu) -0.70 -0.54 +0.97  rev>fwd 0.000  median fwd 0.1044
+q = 0.3: truth range [0.413, 0.514]  (13.3 min)
+  GC conditional               tau +0.539  per-axis(b,K,mu) +0.36 +0.22 +1.00  rev>fwd 0.000  median fwd 0.2254
+  TE conditional (Kraskov)     tau +0.213  per-axis(b,K,mu) +0.07 +0.21 +0.96  rev>fwd 0.000  median fwd 0.1018
+q = 1.0: truth range [0.412, 0.513]  (19.8 min)
+  GC conditional               tau +0.617  per-axis(b,K,mu) +0.53 +0.44 +1.00  rev>fwd 0.000  median fwd 0.2250
+  TE conditional (Kraskov)     tau +0.290  per-axis(b,K,mu) +0.25 +0.43 +0.94  rev>fwd 0.000  median fwd 0.1021
+done in 19.8 min

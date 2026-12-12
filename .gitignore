@@ -67,8 +67,8 @@ Thumbs.db
 # claude_tests: keep scripts and current logs, drop the rolled-over copies
 # ==========================================
 claude_tests/logs/*.log.prev
-claude_tests/*
-tests/*
+# claude_tests/*
+# tests/*
 docs/*
 plots/*
 results/*

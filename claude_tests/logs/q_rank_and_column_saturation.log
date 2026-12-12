@@ -1,0 +1,31 @@
+# q_rank_and_column_saturation.py
+# run       : 2026-11-22T23:52:51+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/q_rank_and_column_saturation.py
+# duration  : 4.5s
+# exit      : 0
+------------------------------------------------------------------------
+======================================================================
+CLAIM: Q is rank-2 (noise only on velocities)
+======================================================================
+dt=0.1: eigvals(Q) = [8.3207e-06 8.3467e-06 9.5077e-03 9.9698e-03]
+        rank=4  cond=1.198e+03
+        Q[0,0]=3.2048e-05  (q1*dt^3/3 = 3.3333e-05)
+        cholesky all finite: True
+dt=0.025: eigvals(Q) = [1.3020e-07 1.3022e-07 2.4689e-03 2.4995e-03]
+        rank=4  cond=1.920e+04
+        Q[0,0]=5.1591e-07  (q1*dt^3/3 = 5.2083e-07)
+        cholesky all finite: True
+G=0: Q max=0.00e+00, cholesky finite: True
+
+======================================================================
+CLAIM: 'columns 0,2,3 saturate to 1' holds only for noise-free, beta2=0
+======================================================================
+noise-free, beta2=0      col-sums = [1. 1. 1. 1.]   truth(2,1)=0.4864 null(1,2)=0.0e+00
+                         col3 entries: T(2->3)=1.0000
+G=(0.1,0.1), beta2=0     col-sums = [1.     0.8856 1.     0.3165]   truth(2,1)=0.4370 null(1,2)=0.0e+00
+                         col3 entries: T(2->3)=0.3165
+noise-free, beta2=0.3    col-sums = [1. 1. 1. 1.]   truth(2,1)=0.3712 null(1,2)=0.0e+00
+                         col3 entries: T(2->3)=0.4099
+G=(0.1,0.1), beta2=0.3   col-sums = [1.     0.8318 1.     0.4903]   truth(2,1)=0.3666 null(1,2)=0.0e+00
+                         col3 entries: T(2->3)=0.0627

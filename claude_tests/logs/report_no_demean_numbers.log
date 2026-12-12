@@ -1,0 +1,69 @@
+== wide_short truth [0.013, 0.521]
+  gc_conditional         tau +0.672 axes [0.072, 0.584, 0.968] rev 0.0
+  gc_bivariate           tau +0.434 axes [0.176, 0.528, 0.28] rev None
+  te_kraskov             tau +0.326 axes [-0.4, 0.52, 0.504] rev 0.0
+  te_kraskov_bivariate   tau +0.571 axes [0.32, 0.656, 0.776] rev 0.256
+  ccc                    tau +0.330 axes [0.104, 0.056, 0.48] rev 0.504
+     rev by axis [[0.32, 0.44, 0.52, 0.6, 0.64], [1.0, 0.72, 0.36, 0.28, 0.16], [0.96, 0.56, 0.4, 0.32, 0.28]]
+  pcmci                  tau +0.369 axes [0.0, 0.416, 0.304] rev 0.304
+  ccm                    tau +0.565 axes [0.032, 0.616, 0.792] rev 0.576
+     rev by axis [[0.44, 0.68, 0.76, 0.6, 0.4], [0.72, 0.32, 0.72, 0.56, 0.56], [0.12, 0.44, 0.68, 0.8, 0.84]]
+  vs_raw {'gc_conditional': 0.199, 'gc_bivariate': 0.511, 'te_kraskov': 0.168, 'te_kraskov_bivariate': 0.244, 'ccc': -0.18, 'pcmci': 0.133, 'ccm': 0.443}
+== wide_long truth [0.025, 0.511]
+  gc_conditional         tau +0.636 axes [-0.048, 0.56, 0.976] rev 0.0
+  gc_bivariate           tau +0.393 axes [0.056, 0.504, 0.176] rev None
+  te_kraskov             tau +0.282 axes [-0.504, 0.48, 0.632] rev 0.0
+  te_kraskov_bivariate   tau +0.560 axes [0.304, 0.624, 0.76] rev 0.232
+  ccc                    tau +0.334 axes [0.064, 0.088, 0.512] rev 0.512
+     rev by axis [[0.36, 0.4, 0.52, 0.64, 0.64], [1.0, 0.68, 0.4, 0.28, 0.2], [1.0, 0.56, 0.4, 0.32, 0.28]]
+  pcmci                  tau +0.378 axes [0.04, 0.368, 0.384] rev 0.224
+  ccm                    tau +0.588 axes [0.096, 0.568, 0.696] rev 0.592
+     rev by axis [[0.4, 0.72, 0.76, 0.64, 0.44], [0.8, 0.36, 0.64, 0.6, 0.56], [0.12, 0.52, 0.68, 0.84, 0.8]]
+  vs_raw {'gc_conditional': 0.108, 'gc_bivariate': 0.469, 'te_kraskov': 0.11, 'te_kraskov_bivariate': 0.199, 'ccc': -0.223, 'pcmci': 0.106, 'ccm': 0.367}
+== box truth [0.411, 0.515]
+  gc_conditional         tau +0.320 axes [-0.03, -0.119, 1.0] rev 0.0
+  gc_bivariate           tau -0.086 axes [-0.022, -0.185, -0.522] rev None
+  te_kraskov             tau -0.053 axes [-0.378, -0.13, 0.959] rev 0.0
+  te_kraskov_bivariate   tau +0.066 axes [0.033, -0.107, 0.233] rev 0.0
+  ccc                    tau +0.391 axes [0.03, 0.041, 0.87] rev 0.162
+     rev by axis [[0.0, 0.056, 0.111, 0.194, 0.25, 0.361], [0.417, 0.25, 0.139, 0.083, 0.056, 0.028], [0.556, 0.222, 0.111, 0.056, 0.028, 0.0]]
+  pcmci                  tau +0.101 axes [0.181, -0.033, 0.348] rev 0.083
+  ccm                    tau +0.224 axes [-0.0, -0.096, 0.833] rev 0.671
+     rev by axis [[0.222, 0.611, 0.833, 0.833, 0.778, 0.75], [0.722, 0.806, 0.694, 0.667, 0.611, 0.528], [0.111, 0.667, 0.75, 0.806, 0.833, 0.861]]
+  vs_raw {'gc_conditional': -0.154, 'gc_bivariate': 0.611, 'te_kraskov': -0.133, 'te_kraskov_bivariate': 0.398, 'ccc': -0.303, 'pcmci': 0.129, 'ccm': 0.321}
+== stationary truth [0.258, 0.497]
+  gc_conditional         tau +0.473 axes [-0.185, 0.222, 1.0] rev 0.0
+  gc_bivariate           tau +0.342 axes [0.356, 0.211, 0.3] rev None
+  te_kraskov             tau +0.325 axes [-0.274, 0.222, 0.985] rev 0.0
+  te_kraskov_bivariate   tau +0.368 axes [0.389, 0.222, 0.415] rev 0.0
+  ccc                    tau +0.345 axes [-0.111, 0.215, 0.767] rev 0.204
+     rev by axis [[0.0, 0.111, 0.139, 0.25, 0.306, 0.417], [0.583, 0.333, 0.167, 0.111, 0.0, 0.028], [0.528, 0.278, 0.194, 0.111, 0.056, 0.056]]
+  pcmci                  tau +0.200 axes [-0.03, 0.096, 0.333] rev 0.037
+  ccm                    tau +0.560 axes [0.133, 0.219, 0.989] rev 0.639
+     rev by axis [[0.222, 0.444, 0.806, 0.833, 0.778, 0.75], [0.694, 0.833, 0.722, 0.556, 0.556, 0.472], [0.167, 0.694, 0.694, 0.722, 0.778, 0.778]]
+  vs_raw {'gc_conditional': -0.108, 'gc_bivariate': 0.46, 'te_kraskov': -0.041, 'te_kraskov_bivariate': 0.376, 'ccc': -0.325, 'pcmci': 0.102, 'ccm': 0.391}
+== outside truth [0.0, 0.47]
+  gc_conditional         tau +0.599 axes [-0.37, 0.7, 1.0] rev 0.0
+  gc_bivariate           tau +0.901 axes [0.689, 1.0, 1.0] rev None
+  te_kraskov             tau +0.552 axes [-0.485, 0.681, 0.852] rev 0.0
+  te_kraskov_bivariate   tau +0.737 axes [0.274, 0.833, 0.741] rev 0.301
+  ccc                    tau -0.415 axes [-0.2, -0.43, -0.311] rev 1.0
+     rev by axis [[1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]]
+  pcmci                  tau +0.045 axes [0.03, 0.081, 0.037] rev 0.458
+  ccm                    tau +0.826 axes [0.504, 0.989, 0.941] rev 0.366
+     rev by axis [[0.806, 0.5, 0.361, 0.25, 0.167, 0.111], [0.889, 0.639, 0.361, 0.111, 0.111, 0.083], [0.444, 0.333, 0.389, 0.306, 0.361, 0.361]]
+  vs_raw {'gc_conditional': 0.579, 'gc_bivariate': 0.703, 'te_kraskov': 0.428, 'te_kraskov_bivariate': 0.54, 'ccc': -0.42, 'pcmci': 0.043, 'ccm': 0.743}
+noise 0.01 {'gc_conditional': -0.072, 'te_kraskov': -0.441, 'te_kraskov_bivariate': -0.196, 'ccc': -0.071, 'pcmci': -0.131, 'ccm': -0.006} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.208, 'pcmci': 0.074, 'ccm': 0.657} [0.397, 0.525]
+noise 0.03 {'gc_conditional': 0.048, 'te_kraskov': -0.369, 'te_kraskov_bivariate': -0.025, 'ccc': 0.097, 'pcmci': -0.02, 'ccm': 0.051} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.176, 'pcmci': 0.069, 'ccm': 0.667} [0.406, 0.515]
+noise 0.1 {'gc_conditional': 0.32, 'te_kraskov': -0.053, 'te_kraskov_bivariate': 0.066, 'ccc': 0.391, 'pcmci': 0.101, 'ccm': 0.224} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.162, 'pcmci': 0.083, 'ccm': 0.671} [0.411, 0.515]
+noise 0.3 {'gc_conditional': 0.542, 'te_kraskov': 0.197, 'te_kraskov_bivariate': 0.055, 'ccc': 0.597, 'pcmci': 0.183, 'ccm': 0.332} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.153, 'pcmci': 0.088, 'ccm': 0.676} [0.413, 0.514]
+noise 1 {'gc_conditional': 0.619, 'te_kraskov': 0.288, 'te_kraskov_bivariate': 0.049, 'ccc': 0.651, 'pcmci': 0.21, 'ccm': 0.359} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.153, 'pcmci': 0.088, 'ccm': 0.685} [0.412, 0.513]
+dt 0.05 {'gc_conditional': 0.25, 'te_kraskov': -0.116, 'te_kraskov_bivariate': 0.175, 'ccc': 0.337, 'pcmci': 0.009, 'ccm': 0.281} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.167, 'pcmci': 0.181, 'ccm': 0.542} [0.411, 0.515]
+dt 0.1 {'gc_conditional': 0.32, 'te_kraskov': -0.053, 'te_kraskov_bivariate': 0.066, 'ccc': 0.391, 'pcmci': 0.101, 'ccm': 0.224} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.162, 'pcmci': 0.083, 'ccm': 0.671} [0.411, 0.515]
+dt 0.2 {'gc_conditional': 0.426, 'te_kraskov': 0.033, 'te_kraskov_bivariate': -0.111, 'ccc': 0.383, 'pcmci': 0.164, 'ccm': 0.199} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.167, 'pcmci': 0.009, 'ccm': 0.653} [0.411, 0.515]
+dt 0.4 {'gc_conditional': 0.616, 'te_kraskov': 0.287, 'te_kraskov_bivariate': -0.366, 'ccc': 0.37, 'pcmci': 0.221, 'ccm': 0.188} {'gc_conditional': 0.0, 'te_kraskov': 0.0, 'te_kraskov_bivariate': 0.0, 'ccc': 0.167, 'pcmci': 0.0, 'ccm': 0.671} [0.411, 0.515]
+R 10 {'gc_conditional': 0.323, 'te_kraskov': -0.129, 'te_kraskov_bivariate': 0.185, 'ccc': 0.381, 'pcmci': 0.197, 'ccm': 0.206}
+R 20 {'gc_conditional': 0.321, 'te_kraskov': -0.096, 'te_kraskov_bivariate': 0.132, 'ccc': 0.385, 'pcmci': 0.099, 'ccm': 0.235}
+R 40 {'gc_conditional': 0.32, 'te_kraskov': -0.053, 'te_kraskov_bivariate': 0.066, 'ccc': 0.391, 'pcmci': 0.101, 'ccm': 0.224}
+R 80 {'gc_conditional': 0.321, 'te_kraskov': -0.016, 'te_kraskov_bivariate': 0.005, 'pcmci': 0.084, 'ccm': 0.222}
+lag {'1': (0.123, 53.879), '2': (0.32, 23.579), '3': (0.406, 16.472), '4': (0.446, 12.775), '6': (0.499, 8.813), '8': (0.523, 6.816)} {'kendall': 0.352, 'axis_mean': [0.126, -0.13, 1.0], 'median': 0.01054216442569722, 'bivariate_kendall': 0.358, 'reverse_max_abs': 2.5646151868841444e-14}

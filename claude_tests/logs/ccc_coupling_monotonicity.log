@@ -1,0 +1,25 @@
+# ccc_coupling_monotonicity.py
+# run       : 2026-10-21T17:49:09+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/ccc_coupling_monotonicity.py
+# duration  : 54.6s
+# exit      : 0
+------------------------------------------------------------------------
+past=150 present=15 jump=40 bins=8  (mean over R=8)
+   truth      [0.3523 0.4697 0.4941 0.5035 0.5082 0.5109]
+   ccc fwd    [-0.0101 -0.0012  0.044   0.073   0.1028  0.1085]
+   ccc rev    [ 0.0107 -0.0139 -0.0136 -0.0093 -0.0091 -0.0178]
+   Kendall tau vs truth = +1.0000   fwd/|rev| = 4.3
+
+past=200 present=20 jump=50 bins=8  (mean over R=8)
+   truth      [0.3523 0.4697 0.4941 0.5035 0.5082 0.5109]
+   ccc fwd    [-0.0062  0.0043  0.0472  0.0815  0.1139  0.115 ]
+   ccc rev    [ 0.0163 -0.0083 -0.0114 -0.0077 -0.0067 -0.0087]
+   Kendall tau vs truth = +1.0000   fwd/|rev| = 6.0
+
+past=150 present=15 jump=25 bins=8  (mean over R=8)
+   truth      [0.3523 0.4697 0.4941 0.5035 0.5082 0.5109]
+   ccc fwd    [-0.0115 -0.0046  0.0428  0.071   0.1025  0.1038]
+   ccc rev    [ 0.0096 -0.012  -0.0165 -0.0096 -0.01   -0.013 ]
+   Kendall tau vs truth = +1.0000   fwd/|rev| = 4.3
+

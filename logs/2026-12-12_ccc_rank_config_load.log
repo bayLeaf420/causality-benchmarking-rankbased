@@ -1,0 +1,2 @@
+results_ccc_rank/default_grid.npz {'samples_from': 'results/default_grid_samples.npy'} 216 40
+ccc_rank ccc_rank_reverse (640, 64, 200, 8, 1e-06) True 4 results_ccc_rank/default_grid_ccc_parts

@@ -1,0 +1,20 @@
+# ccc_cpu_timing.py
+# run       : 2026-10-21T17:50:03+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/ccc_cpu_timing.py
+# duration  : 21.2s
+# exit      : 0
+------------------------------------------------------------------------
+Xg (8, 4, 4, 600) -> 8 grid x 4 real = 32 CCC calls
+chunk=  8:    6.9s total,    216 ms per call (includes one compile)
+chunk= 32:    5.2s total,    162 ms per call (includes one compile)
+warm chunk=32: 5.0s -> 158 ms per call
+ccc values:
+ [[-0.0104  0.0042  0.003  -0.0077]
+ [ 0.0048  0.0363  0.0354  0.0469]
+ [-0.0116 -0.0211 -0.0156 -0.0104]
+ [ 0.0625  0.1593  0.1039  0.1004]
+ [-0.0094  0.0012  0.0056 -0.0029]
+ [ 0.0055 -0.0225 -0.0204 -0.0241]
+ [-0.0201 -0.0203 -0.0247 -0.0033]
+ [ 0.0472  0.0464  0.0462  0.062 ]]

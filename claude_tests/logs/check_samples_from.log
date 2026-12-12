@@ -1,0 +1,2 @@
+gc_conditional               tau +0.472  per-axis(b,K,mu) -0.18 +0.22 +1.00  median fwd 0.2098
+all 216 points equal stored: True (max rel diff 0.0e+00)

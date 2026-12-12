@@ -1,0 +1,18 @@
+# exp_wide_grid_te.py
+# run       : 2026-11-22T21:14:33+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_wide_grid_te.py
+# duration  : 216.2s
+# exit      : 0
+------------------------------------------------------------------------
+benchmark_ccc: regenerated (125, 10, 4, 600); GC max relative difference vs stored 9.05e-08
+  TE conditional (Kraskov)     tau +0.387  per-axis(b,K,mu) -0.40 +0.54 +0.66  rev>fwd 0.000  median fwd 0.0493
+  TE bivariate (Kraskov)       tau +0.582  per-axis(b,K,mu) +0.25 +0.66 +0.67  rev>fwd 0.272  median fwd 0.2077
+  PCMCI |partial corr|         tau +0.367  per-axis(b,K,mu) -0.01 +0.30 +0.38  rev>fwd 0.296  median fwd 0.0244
+  CCM skill                    tau +0.587  per-axis(b,K,mu) +0.02 +0.61 +0.77  rev>fwd 0.600  median fwd 0.8904
+benchmark_ccc_long: regenerated (125, 8, 4, 1500); GC max relative difference vs stored 1.37e-07
+  TE conditional (Kraskov)     tau +0.325  per-axis(b,K,mu) -0.40 +0.50 +0.66  rev>fwd 0.000  median fwd 0.0501
+  TE bivariate (Kraskov)       tau +0.561  per-axis(b,K,mu) +0.25 +0.62 +0.67  rev>fwd 0.232  median fwd 0.2519
+  PCMCI |partial corr|         tau +0.400  per-axis(b,K,mu) +0.10 +0.34 +0.41  rev>fwd 0.224  median fwd 0.0197
+  CCM skill                    tau +0.606  per-axis(b,K,mu) +0.14 +0.59 +0.67  rev>fwd 0.600  median fwd 0.9576
+done in 3.6 min

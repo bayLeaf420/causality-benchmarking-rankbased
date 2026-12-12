@@ -1,0 +1,15 @@
+# ccc_vmap_and_sentinel.py
+# run       : 2026-10-21T17:50:31+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/ccc_vmap_and_sentinel.py
+# duration  : 2.2s
+# exit      : 0
+------------------------------------------------------------------------
+--- 1. single CCC call ---
+CCC=-0.04219 windows=[-0.07836992  0.05877739 -0.11285263 -0.05564266 -0.07836992  0.01332289] (0.9s)
+
+--- 2. vmapped over a batch (what the grid driver needs) ---
+OK: [-0.04218914 -0.04218914 -0.04218914] (0.8s)
+
+--- 3. data containing exactly -1.0 (the sentinel) ---
+OK: CCC=-0.04219

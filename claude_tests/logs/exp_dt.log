@@ -1,0 +1,17 @@
+# exp_dt.py
+# run       : 2026-11-22T19:44:25+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_dt.py
+# duration  : 839.7s
+# exit      : 0
+------------------------------------------------------------------------
+dt = 0.05 (3001 samples, 126 samples per period of omega_0 = 1)  (9.6 min)
+  GC conditional               tau +0.236  per-axis(b,K,mu) -0.06 -0.13 +1.00  rev>fwd 0.000  median fwd 0.1573
+  TE conditional (Kraskov)     tau -0.093  per-axis(b,K,mu) -0.47 -0.13 +0.81  rev>fwd 0.000  median fwd 0.0646
+dt = 0.2 (751 samples, 31 samples per period of omega_0 = 1)  (12.3 min)
+  GC conditional               tau +0.407  per-axis(b,K,mu) -0.05 -0.04 +1.00  rev>fwd 0.000  median fwd 0.2987
+  TE conditional (Kraskov)     tau +0.077  per-axis(b,K,mu) -0.27 -0.11 +0.96  rev>fwd 0.000  median fwd 0.1253
+dt = 0.4 (376 samples, 16 samples per period of omega_0 = 1)  (14.0 min)
+  GC conditional               tau +0.580  per-axis(b,K,mu) +0.00 +0.35 +0.99  rev>fwd 0.000  median fwd 0.3058
+  TE conditional (Kraskov)     tau +0.311  per-axis(b,K,mu) -0.20 +0.08 +0.86  rev>fwd 0.000  median fwd 0.0968
+done in 14.0 min

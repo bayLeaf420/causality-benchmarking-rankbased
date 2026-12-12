@@ -1,0 +1,25 @@
+# te_kraskov_timing.py
+# run       : 2026-11-22T23:00:31+00:00
+# commit    : 01da75e+dirty
+# command   : python claude_tests/te_kraskov_timing.py
+# duration  : 7.5s
+# exit      : 0
+------------------------------------------------------------------------
+point   0  R=10  N= 14980  fwd: TE +0.0123 nats  (GC/2 = +0.0208)     0.3s
+point   0  R=10  N= 14980  rev: TE -0.0102 nats  (GC/2 = -0.0000)     0.1s
+point   0  R=20  N= 29960  fwd: TE +0.0127 nats  (GC/2 = +0.0208)     0.3s
+point   0  R=20  N= 29960  rev: TE -0.0128 nats  (GC/2 = -0.0000)     0.3s
+point   0  R=40  N= 59920  fwd: TE +0.0129 nats  (GC/2 = +0.0208)     0.8s
+point   0  R=40  N= 59920  rev: TE -0.0143 nats  (GC/2 = -0.0000)     0.8s
+point 107  R=10  N= 14980  fwd: TE +0.2248 nats  (GC/2 = +0.2801)     0.1s
+point 107  R=10  N= 14980  rev: TE -0.0071 nats  (GC/2 = +0.0000)     0.1s
+point 107  R=20  N= 29960  fwd: TE +0.2436 nats  (GC/2 = +0.2801)     0.3s
+point 107  R=20  N= 29960  rev: TE -0.0089 nats  (GC/2 = +0.0000)     0.3s
+point 107  R=40  N= 59920  fwd: TE +0.2670 nats  (GC/2 = +0.2801)     0.7s
+point 107  R=40  N= 59920  rev: TE -0.0088 nats  (GC/2 = +0.0000)     0.7s
+point 215  R=10  N= 14980  fwd: TE +0.1515 nats  (GC/2 = +0.2120)     0.1s
+point 215  R=10  N= 14980  rev: TE -0.0088 nats  (GC/2 = -0.0000)     0.1s
+point 215  R=20  N= 29960  fwd: TE +0.1628 nats  (GC/2 = +0.2120)     0.3s
+point 215  R=20  N= 29960  rev: TE -0.0072 nats  (GC/2 = -0.0000)     0.3s
+point 215  R=40  N= 59920  fwd: TE +0.1735 nats  (GC/2 = +0.2120)     0.7s
+point 215  R=40  N= 59920  rev: TE -0.0067 nats  (GC/2 = -0.0000)     0.7s

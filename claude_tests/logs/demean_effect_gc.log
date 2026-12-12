@@ -1,0 +1,13 @@
+samples (216, 40, 4, 1500) source 2 target 1
+rms(ensemble mean) / rms(spread), median over points [5 %, 95 %]:
+  x1: 0.83 [0.45, 1.20]
+  v1: 0.84 [0.43, 1.28]
+  x2: 0.85 [0.44, 1.30]
+  v2: 0.85 [0.44, 1.30]
+demean=True  conditional: tau global +0.306  beta -0.052  K -0.122  mu +1.000  reverse larger   0.0 %  median fwd 0.2264  median rev -9.66e-06
+demean=True  bivariate  : tau global -0.037  beta +0.015  K -0.152  mu -0.381  reverse larger   0.0 %  median fwd 0.5895  median rev 2.17e-03
+demean=False conditional: tau global +0.320  beta -0.030  K -0.119  mu +1.000  reverse larger   0.0 %  median fwd 0.2700  median rev -1.03e-05
+demean=False bivariate  : tau global -0.086  beta -0.022  K -0.185  mu -0.522  reverse larger   0.0 %  median fwd 0.6028  median rev 1.91e-03
+demeaned conditional GC matches stored: True
+raw / demeaned forward GC, conditional: median 1.09 [1.01, 1.26]
+raw / demeaned forward GC, bivariate: median 1.01 [0.92, 1.21]

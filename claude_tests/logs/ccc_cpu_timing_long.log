@@ -1,0 +1,22 @@
+# ccc_cpu_timing_long.py
+# run       : 2026-11-22T16:02:37+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/ccc_cpu_timing_long.py
+# duration  : 83.7s
+# exit      : 0
+------------------------------------------------------------------------
+single thread: False
+Xg (8, 4, 4, 1500), settings (640, 64, 200) bins (8, 8), 32 calls per batch
+compile  :    1.7s wall, cpu/wall = 3.75
+execute 0:   35.8s wall,   1119 ms per call, cpu/wall = 1.58
+execute 1:   37.6s wall,   1176 ms per call, cpu/wall = 1.59
+values:
+ [[ 0.0531  0.0124  0.0607  0.0475]
+ [ 0.1471  0.1542  0.0864  0.1413]
+ [ 0.0596  0.0221  0.0441  0.0211]
+ [ 0.1468  0.1559  0.1442  0.1332]
+ [-0.0194 -0.0193 -0.0084 -0.0138]
+ [ 0.0093  0.0141  0.0211  0.0021]
+ [-0.0172 -0.0019 -0.0122 -0.0232]
+ [ 0.0504  0.0448  0.0773  0.0937]]
+peak RSS 449 MB

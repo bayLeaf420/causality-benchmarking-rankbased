@@ -1,0 +1,19 @@
+# exp_false_positives.py
+# run       : 2026-11-22T20:15:17+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_false_positives.py
+# duration  : 444.9s
+# exit      : 0
+------------------------------------------------------------------------
+GC surrogates 5/19 (1.9 min)
+GC surrogates 10/19 (3.9 min)
+GC surrogates 15/19 (5.8 min)
+
+fraction of the 216 points significant at 0.05 (forward = detection, reverse = false positive)
+  GC  analytic chi2       forward 1.000   reverse 0.023
+  GC  trial-shuffle       forward 0.000   reverse 0.000
+  CCC t-test vs 0         forward 0.708   reverse 0.065
+  CCC paired fwd vs rev   forward>reverse 0.819   reverse>forward 0.148
+  GC trial-shuffle reverse: false-positive rate by K 0.00 0.00 0.00 0.00 0.00 0.00  by mu 0.00 0.00 0.00 0.00 0.00 0.00
+  CCC t-test reverse: false-positive rate by K 0.22 0.11 0.06 0.00 0.00 0.00  by mu 0.25 0.11 0.03 0.00 0.00 0.00
+done in 7.4 min

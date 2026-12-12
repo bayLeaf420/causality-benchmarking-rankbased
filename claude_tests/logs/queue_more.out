@@ -1,0 +1,7 @@
+03:25:27 start exp_setups_other
+running 1 script(s), logging to claude_tests/logs/
+  exp_setups_other                     792.1s  ok  -> claude_tests/logs/exp_setups_other.log
+
+1/1 ok
+03:38:39 end exp_setups_other
+03:38:39 queue done

@@ -1,0 +1,4 @@
+replicate 0 point 7: remote 0.008584922886 / 0.009865171271, local 0.008584922886 / 0.009865171271
+replicate 49 point 150: remote 0.003725273611 / 0.009554484782, local 0.003725273611 / 0.009554484782
+pcmci: global tau +0.129, 2.5-97.5 % [+0.083, +0.175] (B = 50)
+results/exp_bootstrap_pcmci.npz

@@ -1,0 +1,36 @@
+# exp_false_positives_te.py
+# run       : 2026-11-22T20:22:41+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_false_positives_te.py
+# duration  : 804.3s
+# exit      : 0
+------------------------------------------------------------------------
+point 1/27 (beta, K, mu) = [0.25 1.   0.5 ]: fwd +0.0129 p=0.05  rev -0.0143 p=0.05  (0.4 min)
+point 2/27 (beta, K, mu) = [0.25 1.   1.7 ]: fwd +0.0120 p=0.05  rev -0.0132 p=0.05  (0.8 min)
+point 3/27 (beta, K, mu) = [0.25 1.   2.5 ]: fwd +0.0129 p=0.05  rev -0.0137 p=0.05  (1.2 min)
+point 4/27 (beta, K, mu) = [0.25 1.96 0.5 ]: fwd +0.1507 p=0.05  rev -0.0152 p=0.05  (1.7 min)
+point 5/27 (beta, K, mu) = [0.25 1.96 1.7 ]: fwd +0.2240 p=0.05  rev -0.0131 p=0.05  (2.2 min)
+point 6/27 (beta, K, mu) = [0.25 1.96 2.5 ]: fwd +0.2405 p=0.05  rev -0.0130 p=0.05  (2.7 min)
+point 7/27 (beta, K, mu) = [0.25 2.6  0.5 ]: fwd +0.2000 p=0.05  rev -0.0144 p=0.05  (3.3 min)
+point 8/27 (beta, K, mu) = [0.25 2.6  1.7 ]: fwd +0.3128 p=0.05  rev -0.0123 p=0.05  (3.9 min)
+point 9/27 (beta, K, mu) = [0.25 2.6  2.5 ]: fwd +0.3303 p=0.05  rev -0.0116 p=0.05  (4.4 min)
+point 10/27 (beta, K, mu) = [1.45 1.   0.5 ]: fwd +0.0277 p=0.05  rev -0.0159 p=0.15  (4.9 min)
+point 11/27 (beta, K, mu) = [1.45 1.   1.7 ]: fwd +0.0449 p=0.05  rev -0.0112 p=0.05  (5.3 min)
+point 12/27 (beta, K, mu) = [1.45 1.   2.5 ]: fwd +0.0474 p=0.05  rev -0.0090 p=0.05  (5.7 min)
+point 13/27 (beta, K, mu) = [1.45 1.96 0.5 ]: fwd +0.0775 p=0.05  rev -0.0138 p=0.05  (6.2 min)
+point 14/27 (beta, K, mu) = [1.45 1.96 1.7 ]: fwd +0.1341 p=0.05  rev -0.0100 p=0.05  (6.7 min)
+point 15/27 (beta, K, mu) = [1.45 1.96 2.5 ]: fwd +0.1517 p=0.05  rev -0.0089 p=0.05  (7.2 min)
+point 16/27 (beta, K, mu) = [1.45 2.6  0.5 ]: fwd +0.1191 p=0.05  rev -0.0124 p=0.05  (7.8 min)
+point 17/27 (beta, K, mu) = [1.45 2.6  1.7 ]: fwd +0.2147 p=0.05  rev -0.0094 p=0.05  (8.3 min)
+point 18/27 (beta, K, mu) = [1.45 2.6  2.5 ]: fwd +0.2321 p=0.05  rev -0.0084 p=0.05  (8.9 min)
+point 19/27 (beta, K, mu) = [2.25 1.   0.5 ]: fwd +0.0406 p=0.05  rev -0.0171 p=0.55  (9.4 min)
+point 20/27 (beta, K, mu) = [2.25 1.   1.7 ]: fwd +0.0527 p=0.05  rev -0.0118 p=0.05  (9.8 min)
+point 21/27 (beta, K, mu) = [2.25 1.   2.5 ]: fwd +0.0518 p=0.05  rev -0.0085 p=0.05  (10.2 min)
+point 22/27 (beta, K, mu) = [2.25 1.96 0.5 ]: fwd +0.0683 p=0.05  rev -0.0130 p=0.05  (10.8 min)
+point 23/27 (beta, K, mu) = [2.25 1.96 1.7 ]: fwd +0.1057 p=0.05  rev -0.0085 p=0.05  (11.3 min)
+point 24/27 (beta, K, mu) = [2.25 1.96 2.5 ]: fwd +0.1174 p=0.05  rev -0.0069 p=0.05  (11.8 min)
+point 25/27 (beta, K, mu) = [2.25 2.6  0.5 ]: fwd +0.0935 p=0.05  rev -0.0135 p=0.05  (12.3 min)
+point 26/27 (beta, K, mu) = [2.25 2.6  1.7 ]: fwd +0.1579 p=0.05  rev -0.0079 p=0.05  (12.9 min)
+point 27/27 (beta, K, mu) = [2.25 2.6  2.5 ]: fwd +0.1735 p=0.05  rev -0.0067 p=0.05  (13.4 min)
+
+TE significant at 0.05: forward 0.000  reverse (false positive) 0.000  of 27 points

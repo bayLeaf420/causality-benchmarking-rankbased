@@ -1,0 +1,114 @@
+--- 00000001
+LKIF v/s Causal Algorithms
+
+--- 00000002 (feedback)
+[[RED: Overall: Explanation is very scattered, there is too much jargon, and it's hard to get an intuition of what the results mean. It is hard to read and understand what is going on and what to take away from the results. It is incredibly unstructured.]]
+
+--- 00000004
+Scored heuristic causality measures against normalised Liang–Kleeman information flow (LKIF). 
+
+--- 00000005 (feedback)
+{{HL: Two grids are used: a wide grid that includes weak coupling and slow drivers, and a default grid inside the region where CCC resolves the direction (K ≥ 1, μ ≥ 0.5).}}
+
+--- 00000006 (feedback)
+[[RED: Doesn’t make sense, keep exposition in mind. What comes first? State in the direction of discovery, that on the original wide grid CCC failed at low K so two different grids were used. Also, use a term other than “default” maybe narrow? ]]
+
+--- 00000007 (feedback)
+GC gives the best rank order on the wide grid and never confuses the direction. Kendall τ is +0.63 to +0.67; CCM comes close (+0.61). On the default grid it falls to +0.31, {{HL: where the truth spans only 0.411 to 0.515.}}
+
+--- 00000008 (feedback)
+[[RED: What does this line even mean?]]
+
+--- 00000009
+CCC agrees less well and mistakes the direction. τ is +0.33 on the wide grid and +0.39 on the default grid. The reverse value is larger at 51 % and 16 % of points, mostly at small K and small μ. A longer CCC window does not change this.
+
+--- 0000000A (feedback)
+Kraskov TE does not reproduce the order on the default grid. τ is −0.02.{{HL:  Its trial-shuffle significance test flags the null direction at 93 % of the tested points, so that test is not valid here.}}
+
+--- 0000000B (feedback)
+[[RED: Explain, don’t get it.]]
+
+--- 0000000C (feedback)
+PCMCI and CCM. PCMCI gives τ = +0.40 on the wide grid and +0.13 on the default grid. CCM ranks well (+0.61 wide, +0.83 outside the CCC box), but its reverse skill is the larger one at 60 % to 68 % of points, so it does not give the direction. {{HL: PCMCI's test keeps the 5 % false-positive level once corrected for its two lags}}; CCM's tests find dependence in both directions.
+
+--- 0000000D (feedback)
+[[RED: Explain, don’t get it.]]
+
+--- 0000001D
+<eq>
+
+--- 0000001E (feedback)
+Its ensemble mean and covariance are exactly those of the truth, so data and truth describe the same process. Each grid point has R realisations from random initial conditions. The driver is undamped (β₂ = 0), so the process is not stationary, {{HL: and every estimator works on the ensemble-demeaned data}}
+
+--- 0000001F (feedback)
+[[RED: Why is the mean being subtracted ???]]
+
+--- 00000028
+CCC: for window w with past segments Xₚ, Yₚ and the target's present segment ΔY, <eq>, averaged over windows; ⊕ is concatenation and ETC the normalised Effort-To-Compress. The settings are past / present / jump / bins. The JAX implementation matches the MATLAB reference exactly.
+
+--- 00000029 (feedback)
+PCMCI: {{HL: The value is }}<eq>{{HL: , the momentary conditional independence (MCI) partial correlation given the parents 𝒫 chosen by the PC stage.}}
+
+--- 0000002A (feedback)
+[[RED: Don’t get it, explain.]]
+
+--- 0000002B (feedback)
+{{HL: CCM}}{{HL: : }}<eq>{{HL: , where }}<eq>{{HL:  are the E + 1 nearest neighbours of }}<eq>{{HL:  outside a Theiler window, with E = 4 and δ = 4 samples; averaged over realisations.}}
+
+--- 0000002C (feedback)
+[[RED: Don’t get it, explain.]]
+
+--- 00000031
+<eq>
+
+--- 00000032 (feedback)
+[[RED: What is S, S hat? Please explain.]]
+
+--- 00000097
+5. Exact GC and the lag order
+
+--- 00000098 (feedback)
+{{HL: The data model is the VAR(1) above, so GC has an exact value without regression. Let }}<eq>{{HL:  select the variables in a set S, and let }}<eq>{{HL: . The innovation variance of y given the whole past of z comes from a Kalman filter with noise-free observations, started from the initial covariance:}}
+
+--- 00000099
+<eq>
+
+--- 0000009A (feedback)
+<eq>{{HL:  is the covariance of the innovation }}<eq>{{HL:  and }}<eq>{{HL:  its pseudo-inverse. The filter is time-varying, so it covers the transient. With }}<eq>{{HL: , the exact GC pools the same steps k = p, …, T − 1 as the estimator:}}
+
+--- 0000009B
+<eq>
+
+--- 0000009C (feedback)
+{{HL: For conditional GC, S ∪ {s} holds every variable, so }}<eq>{{HL:  and }}<eq>{{HL:  for k ≥ 1: the VAR(1) innovation is }}<eq>{{HL: . The regression estimator replaces the infinite past by p lags, so its reduced residual variance can only be larger and, up to sampling error,}}
+
+--- 0000009D
+<eq>
+
+--- 0000009E (feedback)
+[[RED: Completely unnecessary, just say GC is closed form and state the formula.]]
+
+--- 000000A2
+6. Sensitivity to noise, sampling interval and realisations
+
+--- 000000A3 (feedback)
+Each sweep changes one setting on the default grid and keeps the others. {{HL: CCC enters only the realisation sweep, which uses subsets of the default run, because its windows are fixed in samples.}}
+
+--- 000000A4 (feedback)
+[[RED: Why is CCC not in the noise power and sampling interval? It WILL change value. If it remains constant let me see that. ]]
+
+--- 000000AA
+<eq>
+
+--- 000000AB (feedback)
+Trial-shuffle surrogates take the source from another realisation, <eq>{{HL:  with J = 19, which keeps each series' dynamics and breaks the coupling. The surrogate p-value and its smallest possible value are}}
+
+--- 000000AC (feedback)
+[[RED: What is s^(r) here??]]
+
+--- 000000AF
+
+
+--- 000000B0 (feedback)
+[[RED: Please use a common significance test. If the trial-shuffle surrogate works for everything USE THAT.]]
+

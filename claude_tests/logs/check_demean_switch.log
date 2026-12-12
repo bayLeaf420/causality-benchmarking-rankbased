@@ -1,0 +1,10 @@
+TE default == stored: OK
+TE workers=2 == workers=1: OK
+TE no-demean, workers=2 == workers=1: OK
+GC default == stored: OK
+PCMCI default == stored: OK
+CCM default == stored: OK
+GrangerCausality: demeaned [0.2087 0.0686]  raw [0.2312 0.0735]
+KraskovTE: demeaned [0.0533 0.0383]  raw [0.052  0.0454]
+PCMCI: demeaned [0.0105 0.0077]  raw [0.0104 0.0072]
+CCM: demeaned [0.9341 0.9438]  raw [0.9458 0.953 ]

@@ -1,0 +1,16 @@
+devices: [CpuDevice(id=0)]; windows fixed in time; batch 8 per device
+noise 0.01: windows (640, 64, 200), 32 CCC calls
+noise 0.01: saved after 61 s; median forward -0.0123, reverse > forward at 38% of points
+noise 0.03: windows (640, 64, 200), 32 CCC calls
+noise 0.03: saved after 55 s; median forward -0.0014, reverse > forward at 38% of points
+noise 0.3: windows (640, 64, 200), 32 CCC calls
+noise 0.3: saved after 55 s; median forward +0.0086, reverse > forward at 25% of points
+noise 1.0: windows (640, 64, 200), 32 CCC calls
+noise 1.0: saved after 55 s; median forward +0.0148, reverse > forward at 25% of points
+dt 0.05: windows (1280, 128, 400), 32 CCC calls
+dt 0.05: saved after 211 s; median forward +0.0063, reverse > forward at 25% of points
+dt 0.2: windows (320, 32, 100), 32 CCC calls
+dt 0.2: saved after 17 s; median forward -0.0012, reverse > forward at 38% of points
+dt 0.4: windows (160, 16, 50), 32 CCC calls
+dt 0.4: saved after 6 s; median forward -0.0102, reverse > forward at 38% of points
+CCC sweeps done

@@ -1,0 +1,13 @@
+# exp_setups_other.py
+# run       : 2026-11-22T21:55:27+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/exp_setups_other.py
+# duration  : 792.1s
+# exit      : 0
+------------------------------------------------------------------------
+exp_stationary: done (7.3 min)
+  PCMCI |partial corr|         tau +0.229  per-axis(b,K,mu) -0.01 +0.12 +0.37  rev>fwd 0.051  median fwd 0.0181
+  CCM skill                    tau +0.558  per-axis(b,K,mu) +0.11 +0.22 +0.98  rev>fwd 0.634  median fwd 0.9172
+exp_outside_box: done (13.2 min)
+  PCMCI |partial corr|         tau +0.034  per-axis(b,K,mu) +0.04 +0.04 +0.01  rev>fwd 0.458  median fwd 0.0048
+  CCM skill                    tau +0.829  per-axis(b,K,mu) +0.47 +0.97 +0.95  rev>fwd 0.329  median fwd 0.3663

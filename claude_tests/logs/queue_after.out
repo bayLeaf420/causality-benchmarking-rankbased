@@ -1,0 +1,7 @@
+02:44:33 start exp_wide_grid_te
+running 1 script(s), logging to claude_tests/logs/
+  exp_wide_grid_te                     216.2s  ok  -> claude_tests/logs/exp_wide_grid_te.log
+
+1/1 ok
+02:48:09 end exp_wide_grid_te
+02:48:09 queue done

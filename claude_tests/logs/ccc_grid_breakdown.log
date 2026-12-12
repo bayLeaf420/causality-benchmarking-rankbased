@@ -1,0 +1,41 @@
+# ccc_grid_breakdown.py
+# run       : 2026-11-22T23:52:36+00:00
+# commit    : efda950+dirty
+# command   : python claude_tests/ccc_grid_breakdown.py
+# duration  : 1.0s
+# exit      : 0
+------------------------------------------------------------------------
+beta: [0.25 0.75 1.25 1.75 2.25] 
+K:    [0.4  0.85 1.3  1.75 2.2 ] 
+mu:   [0.25 0.75 1.25 1.75 2.25]
+
+=== CCC vs coupling (averaged over beta, K) ===
+mu        [0.25 0.75 1.25 1.75 2.25]
+truth     [0.24   0.3925 0.4377 0.4601 0.473 ]
+ccc fwd   [-0.0081 -0.0046  0.0163  0.0345  0.0496]
+ccc rev   [0.0882 0.0397 0.0245 0.0156 0.0125]
+gc        [0.0288 0.1097 0.1683 0.2211 0.259 ]
+
+=== CCC vs K (averaged over beta, mu) ===
+K         [0.4  0.85 1.3  1.75 2.2 ]
+ccc fwd   [-0.0008 -0.0006  0.0213  0.0294  0.0385]
+ccc rev   [ 0.1848  0.031   0.0005 -0.0127 -0.0231]
+truth     [0.2305 0.4201 0.4527 0.4523 0.4477]
+
+=== directionality, paired per grid point ===
+fraction of points with fwd > rev : 0.496
+fraction with fwd > 0             : 0.448
+mean |ccc_sem| (noise on the mean): 0.00374
+ccc fwd  range: [-0.0333, +0.1576]
+ccc rev  range: [-0.0407, +0.2845]
+
+worst reverse false positive +0.2845 at beta=2.25 K=0.40 mu=0.25  (fwd there = -0.0020)
+
+=== restricted to the upper half of the coupling range ===
+fwd mean +0.0335  rev mean +0.0175  -> separation 1.9x
+Kendall tau vs truth on that subgrid: +0.4465
+
+=== is CCC's signal-to-noise the limit? ===
+per-realisation sd (pooled): 0.0118
+spread of the grid means:    0.0430
+=> sd of a single estimate is 0.27x the grid-wide signal

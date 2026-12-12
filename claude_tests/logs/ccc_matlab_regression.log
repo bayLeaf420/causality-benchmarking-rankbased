@@ -1,0 +1,13 @@
+# ccc_matlab_regression.py
+# run       : 2026-10-21T17:50:26+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/ccc_matlab_regression.py
+# duration  : 3.7s
+# exit      : 0
+------------------------------------------------------------------------
+7 curves in 3.2s
+reference: [ 0.08101607  0.05626948  0.09067379  0.05679253  0.01918692  0.0015334
+ -0.00896722]
+recomputed: [ 0.08101607  0.05626948  0.09067379  0.05679253  0.01918692  0.0015334
+ -0.00896722]
+max abs diff: 0.0

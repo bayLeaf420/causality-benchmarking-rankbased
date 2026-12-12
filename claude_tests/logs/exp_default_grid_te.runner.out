@@ -1,0 +1,4 @@
+running 1 script(s), logging to claude_tests/logs/
+  exp_default_grid_te                  395.0s  ok  -> claude_tests/logs/exp_default_grid_te.log
+
+1/1 ok

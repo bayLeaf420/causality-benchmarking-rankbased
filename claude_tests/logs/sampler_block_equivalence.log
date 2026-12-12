@@ -1,0 +1,12 @@
+# sampler_block_equivalence.py
+# run       : 2026-11-22T16:13:27+00:00
+# commit    : 7a6cce5+dirty
+# command   : python claude_tests/sampler_block_equivalence.py
+# duration  : 9.5s
+# exit      : 0
+------------------------------------------------------------------------
+shape (20, 3, 2, 2, 300, 4)
+bit identical  : False
+max abs diff   : 3.375077994860476e-14
+max abs value  : 20.8501322920596
+initial states identical: True
