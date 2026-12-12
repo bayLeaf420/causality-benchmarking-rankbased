@@ -1,0 +1,4 @@
+Grids (rev = share of points where reverse > forward, i.e. direction errors)
+experiment             tau EWB tau EFB rev EWB rev EFB  |GPU-CPU|
+default_grid            +0.391  +0.391   16.2%   16.2%    0.0e+00
+benchmark_ccc_long      +0.334  +0.334   51.2%   51.2%    0.0e+00
