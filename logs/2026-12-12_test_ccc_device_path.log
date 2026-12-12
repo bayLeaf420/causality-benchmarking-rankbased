@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/tej/Documents/CCC_Python/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/tej/Documents/CCC_Python
+configfile: pyproject.toml
+plugins: jaxtyping-0.3.11
+collecting ... collected 25 items / 21 deselected / 4 selected
+
+tests/test_causal_algorithms.py::test_ccc_adapter_chunking_subsets_and_per_realisation PASSED [ 25%]
+tests/test_causal_algorithms.py::test_rank_transform_gives_equal_frequency_ccc_bins PASSED [ 50%]
+tests/test_causal_algorithms.py::test_ccc_device_path_matches_in_process[False] PASSED [ 75%]
+tests/test_causal_algorithms.py::test_ccc_device_path_matches_in_process[True] PASSED [100%]
+
+================= 4 passed, 21 deselected in 61.28s (0:01:01) ==================

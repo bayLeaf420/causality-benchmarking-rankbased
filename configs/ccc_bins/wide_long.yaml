@@ -1,0 +1,11 @@
+# Wide grid, long record, CCC only, equal-width (ccc) and equal-frequency (ccc_rank) bins, on every GPU;
+# samples redrawn as in ../wide_long.yaml (none stored).
+extends: ../wide_long.yaml
+output: results_ccc_bins/benchmark_ccc_long.npz
+algorithms:
+  - use: ccc
+    params: {gpu_batch: 1024}
+  - use: ccc
+    key: ccc_rank
+    reverse_key: ccc_rank_reverse
+    params: {rank: true, gpu_batch: 1024}

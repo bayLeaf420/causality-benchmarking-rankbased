@@ -1,0 +1,14 @@
+# Narrow grid, CCC only, equal-width (ccc) and equal-frequency (ccc_rank) bins, on every GPU;
+# same stored samples as ../default_grid.yaml.
+extends: ../default_grid.yaml
+output: results_ccc_bins/default_grid.npz
+save_samples: null
+options:
+  samples_from: results/default_grid_samples.npy
+algorithms:
+  - use: ccc
+    params: {gpu_batch: 1024}
+  - use: ccc
+    key: ccc_rank
+    reverse_key: ccc_rank_reverse
+    params: {rank: true, gpu_batch: 1024}

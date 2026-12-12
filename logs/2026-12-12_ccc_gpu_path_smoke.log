@@ -1,0 +1,2 @@
+device path == in-process (fwd, rev): True True
+shape (3, 5) rank changes values: True

@@ -29,10 +29,9 @@ def rank_transform(pairs: np.ndarray) -> np.ndarray:
     return (ranks / pairs.shape[-1]).astype(pairs.dtype)  # ranks -> (0, 1]
 
 
-def ccc_chunk(pairs: np.ndarray, settings: tuple[int, int, int, int, float]) -> np.ndarray:
-    """CCC of each (cause, effect) row pair, pairs of shape (n, 2, T) in float32."""
+def _ccc_fn(settings: tuple[int, int, int, int, float]) -> object:
+    """The jitted, vmapped CCC call for these settings, compiled once per process."""
     import jax
-    import jax.numpy as jnp
 
     from algorithms.ccc.ETC_and_CCC import CCC_calculation
 
@@ -41,8 +40,50 @@ def ccc_chunk(pairs: np.ndarray, settings: tuple[int, int, int, int, float]) -> 
         _compiled[settings] = jax.jit(
             jax.vmap(lambda d: CCC_calculation(d, (past, present, jump), (bins, bins), tol)[0])
         )
-    fn = _compiled[settings]
-    return np.asarray(fn(jnp.asarray(pairs)))  # type: ignore[operator]
+    return _compiled[settings]
+
+
+def ccc_chunk(pairs: np.ndarray, settings: tuple[int, int, int, int, float]) -> np.ndarray:
+    """CCC of each (cause, effect) row pair, pairs of shape (n, 2, T) in float32."""
+    import jax.numpy as jnp
+
+    return np.asarray(_ccc_fn(settings)(jnp.asarray(pairs)))  # type: ignore[operator]
+
+
+# adapted from claude_tests/ccc_gpu/ccc_gpu_sweeps.py: ccc_items; uses _ccc_fn instead of compiled() and
+# takes the devices itself (every GPU, else the CPU) so the package needs no device argument
+def ccc_items(items: np.ndarray, settings: tuple[int, int, int, int, float], batch: int) -> tuple[np.ndarray, int]:
+    """CCC of each (cause, effect) row pair, items (n, 2, T) float32; `batch` per device per call, halved on OOM."""
+    import jax
+
+    try:
+        devices = jax.devices("gpu")
+    except RuntimeError:
+        devices = jax.devices("cpu")
+    fn = _ccc_fn(settings)
+    out = np.empty(len(items), np.float32)
+    start = 0
+    while start < len(items):
+        try:
+            running = []
+            for k, dev in enumerate(devices):  # one batch per device; the calls run concurrently
+                s = start + k * batch
+                if s >= len(items):
+                    break
+                x = items[s : s + batch]
+                n = len(x)
+                if n < batch:  # pad so every call has the same shape (no recompilation)
+                    x = np.concatenate([x, np.repeat(x[-1:], batch - n, axis=0)])
+                running.append((s, n, fn(jax.device_put(x, dev))))  # type: ignore[operator]
+            for s, n, y in running:
+                out[s : s + n] = np.asarray(y)[:n]
+            start += batch * len(devices)
+        except Exception as e:  # noqa: BLE001  (XlaRuntimeError on out-of-memory)
+            if "RESOURCE_EXHAUSTED" not in str(e) or batch == 1:
+                raise
+            batch //= 2
+            print(f"    out of device memory: batch per device -> {batch}", flush=True)
+    return out, batch
 
 
 def _worker(task: tuple[str, str, str, int, int, int, tuple[int, int, int, int, float]]) -> float:
@@ -79,8 +120,9 @@ class CCC(CausalAlgorithm):
         parts_dir: str | None = None,
         stop_after: float | None = None,
         rank: bool = False,
+        gpu_batch: int = 0,
     ) -> None:
-        """Set the CCC windows and bins, realisations used, chunking, parallel execution and ranking."""
+        """Set the CCC windows and bins, realisations used, chunking, parallel or GPU execution and ranking."""
         self.settings = (past, present, jump, bins, tolerance)
         self.n_realisations = n_realisations
         self.chunk = chunk
@@ -88,6 +130,7 @@ class CCC(CausalAlgorithm):
         self.parts_dir = parts_dir
         self.stop_after = stop_after
         self.rank = rank  # rank-transform inputs so CCC's equal-width bins become equal-frequency
+        self.gpu_batch = gpu_batch  # > 0: every GPU at once, this many pairs per GPU per call
 
     def estimate(self, X: np.ndarray, source: int, target: int, indices: np.ndarray) -> Estimate:
         """Single direction; estimate_both is the efficient path."""
@@ -103,7 +146,9 @@ class CCC(CausalAlgorithm):
         if self.rank:
             pairs = rank_transform(pairs)  # [n, R, 2, T] -> same shape, values in (0, 1]
         directions = ["fwd", "rev"] if reverse else ["fwd"]
-        if self.workers > 0:
+        if self.gpu_batch > 0:
+            results = {d: self._on_devices(pairs, d) for d in directions}
+        elif self.workers > 0:
             results = self._parallel(pairs, directions)
         else:
             results = {d: self._in_process(pairs, d) for d in directions}
@@ -117,6 +162,13 @@ class CCC(CausalAlgorithm):
         flat = pairs[:, :, order].reshape(n * R, 2, T)
         out = [ccc_chunk(flat[s : s + self.chunk], self.settings) for s in range(0, n * R, self.chunk)]
         return np.concatenate(out).reshape(n, R)
+
+    def _on_devices(self, pairs: np.ndarray, direction: str) -> np.ndarray:
+        """All pairs of one direction spread over every GPU, shape (n_points, R)."""
+        n, R, _, T = pairs.shape
+        order = [0, 1] if direction == "fwd" else [1, 0]
+        out, self.gpu_batch = ccc_items(pairs[:, :, order].reshape(n * R, 2, T), self.settings, self.gpu_batch)
+        return out.reshape(n, R)
 
     def _parallel(self, pairs: np.ndarray, directions: list[str]) -> dict[str, np.ndarray]:
         """All chunks in single-threaded workers, saved per chunk and resumable."""

@@ -145,6 +145,19 @@ def test_rank_transform_gives_equal_frequency_ccc_bins() -> None:
     assert np.allclose(ties, [[[0.375, 0.375, 0.75, 1.0]]])
 
 
+@pytest.mark.parametrize("rank", [False, True])
+def test_ccc_device_path_matches_in_process(coupling_ladder: np.ndarray, rank: bool) -> None:
+    """gpu_batch > 0 gives the in-process values in both directions, also when padding the last batch."""
+    X = coupling_ladder[:, :3]
+    kw = dict(past=200, present=20, jump=50, rank=rank)
+    a, ar = CCC(**kw).estimate_both(X, SRC, TGT, IDX4)
+    b, br = CCC(**kw, gpu_batch=5).estimate_both(X, SRC, TGT, IDX4)  # 4 x 3 = 12 pairs: batches of 5, 5, 2
+    assert a.per_realisation is not None and b.per_realisation is not None and ar is not None and br is not None
+    assert b.per_realisation.shape == (4, 3)
+    assert np.array_equal(a.per_realisation, b.per_realisation)
+    assert np.array_equal(ar.per_realisation, br.per_realisation)
+
+
 @pytest.mark.parametrize(
     "grid, sim, ccc, expected",
     [

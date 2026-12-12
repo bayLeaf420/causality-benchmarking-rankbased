@@ -1,0 +1,15 @@
+== default_grid: results_ccc_bins/default_grid.npz, grid 216, R 40, tau (0.0, 150.0, 1500), samples results/default_grid_samples.npy (216, 40, 4, 1500), save None
+   ccc ccc_reverse (640, 64, 200, 8, 1e-06) rank False gpu 1024 nR None
+   ccc_rank ccc_rank_reverse (640, 64, 200, 8, 1e-06) rank True gpu 1024 nR None
+== wide_long: results_ccc_bins/benchmark_ccc_long.npz, grid 125, R 8, tau (0.0, 150.0, 1500), samples None None, save None
+   ccc ccc_reverse (640, 64, 200, 8, 1e-06) rank False gpu 1024 nR None
+   ccc_rank ccc_rank_reverse (640, 64, 200, 8, 1e-06) rank True gpu 1024 nR None
+== wide_short: results_ccc_bins/benchmark_ccc.npz, grid 125, R 10, tau (0.0, 60.0, 600), samples None None, save None
+   ccc ccc_reverse (200, 20, 50, 8, 1e-06) rank False gpu 1024 nR None
+   ccc_rank ccc_rank_reverse (200, 20, 50, 8, 1e-06) rank True gpu 1024 nR None
+== stationary: results_ccc_bins/exp_stationary.npz, grid 216, R 40, tau (0.0, 150.0, 1500), samples results/exp_stationary_samples.npy (216, 40, 4, 1500), save None
+   ccc ccc_reverse (640, 64, 200, 8, 1e-06) rank False gpu 1024 nR 10
+   ccc_rank ccc_rank_reverse (640, 64, 200, 8, 1e-06) rank True gpu 1024 nR 10
+== outside_box: results_ccc_bins/exp_outside_box.npz, grid 216, R 40, tau (0.0, 150.0, 1500), samples results/exp_outside_box_samples.npy (216, 40, 4, 1500), save None
+   ccc ccc_reverse (640, 64, 200, 8, 1e-06) rank False gpu 1024 nR 10
+   ccc_rank ccc_rank_reverse (640, 64, 200, 8, 1e-06) rank True gpu 1024 nR 10

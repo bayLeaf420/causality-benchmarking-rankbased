@@ -1,0 +1,14 @@
+# stationary grid, CCC only on 10 realisations, equal-width (ccc) and equal-frequency (ccc_rank) bins, on every
+# GPU; same stored samples as ../stationary.yaml.
+extends: ../stationary.yaml
+output: results_ccc_bins/exp_stationary.npz
+save_samples: null
+options:
+  samples_from: results/exp_stationary_samples.npy
+algorithms:
+  - use: ccc
+    params: {n_realisations: 10, gpu_batch: 1024}
+  - use: ccc
+    key: ccc_rank
+    reverse_key: ccc_rank_reverse
+    params: {n_realisations: 10, rank: true, gpu_batch: 1024}

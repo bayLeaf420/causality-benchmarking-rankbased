@@ -1,0 +1,14 @@
+# outside box grid, CCC only on 10 realisations, equal-width (ccc) and equal-frequency (ccc_rank) bins, on every
+# GPU; same stored samples as ../outside_box.yaml.
+extends: ../outside_box.yaml
+output: results_ccc_bins/exp_outside_box.npz
+save_samples: null
+options:
+  samples_from: results/exp_outside_box_samples.npy
+algorithms:
+  - use: ccc
+    params: {n_realisations: 10, gpu_batch: 1024}
+  - use: ccc
+    key: ccc_rank
+    reverse_key: ccc_rank_reverse
+    params: {n_realisations: 10, rank: true, gpu_batch: 1024}
