@@ -1,0 +1,12 @@
+AR pair x -> y, N = 3000, 10 seeds, CCC settings (640, 64, 200, 8, 1e-06)
+bins coupling  fwd mean  rev mean  rev>fwd
+EWB       0.0   +0.0119   +0.0045       0%
+EWB       0.2   +0.0131   +0.0043       0%
+EWB       0.5   +0.0185   +0.0043       0%
+EWB       1.0   +0.0408   +0.0026       0%
+EWB  forward mean rises with coupling: True
+EFB       0.0   +0.0097   +0.0051       0%
+EFB       0.2   +0.0096   +0.0048      10%
+EFB       0.5   +0.0095   +0.0041       0%
+EFB       1.0   +0.0073   +0.0022       0%
+EFB  forward mean rises with coupling: False
